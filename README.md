@@ -10,7 +10,7 @@ Live page: https://savante002.github.io/books/
 | --- | --- |
 | `books/index.html` | The page: a status window, the shelves, what is coming soon, a log, titles, stats, a page for each series and a recap of each year. Three skins. |
 | `books/data.json` | Everything the page shows: the series, their books and my progress. |
-| `books/badge.png` | The status window as a picture, for a profile page. Redrawn by every sync. |
+| `books/badge.png` | The status window as a picture, for a profile page. Drawn by `tools/sync.py`. |
 | `books/icons/`, `books/manifest.webmanifest` | The home-screen icon. |
 | `books/fonts/` | The two typefaces, DotGothic16 and M PLUS Rounded 1c, with their licence texts (SIL Open Font License). |
 | `tools/sync.py` | Rewrites `books/data.json` from my reading tracker, then redraws the badge. |
@@ -20,7 +20,9 @@ Live page: https://savante002.github.io/books/
 
 ## How it stays up to date
 
-Every Monday my scheduled Claude task "Monday book release report" runs `tools/sync.py` with the current state of my private reading tracker and commits `books/data.json` and `books/badge.png`. Those two files are the only things it changes.
+Every Monday my scheduled Claude task "Monday book release report" runs `tools/sync.py` with the current state of my private reading tracker and commits `books/data.json`. That file is the only thing it changes.
+
+When I finish or start a book, I tell Claude: the tracker is updated, the same script runs, and `books/data.json` and `books/badge.png` are committed together.
 
 ```
 python3 tools/sync.py books/data.json rows.json
@@ -36,7 +38,7 @@ python3 tools/sync.py books/data.json rows.json
 [ img400(https://savante002.github.io/books/badge.png) ](https://savante002.github.io/books/)
 ```
 
-It is pasted there by hand, once. The picture keeps the same address, so the profile shows the new one after each sync.
+It is pasted there by hand, once. The picture keeps the same address, so the profile shows the new one whenever it is committed again.
 
 ## Rules this repo follows
 
