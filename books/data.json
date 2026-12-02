@@ -1178,8 +1178,8 @@
    "author": "Sean Oswald",
    "format": "Novel",
    "label": "Book",
-   "status": "reading",
-   "activity": "2026-10-04",
+   "status": "ready",
+   "activity": "2026-12-01",
    "premise": "Earth gets a countdown to its induction into the multiverse, and then the apocalypse arrives. The series follows the fight to survive it and to lead what comes after.",
    "kindle": "https://www.amazon.ca/s?i=digital-text&k=Welcome+to+the+Multiverse+Sean+Oswald",
    "books": [
@@ -1247,17 +1247,19 @@
      "n": 7,
      "title": "Invasion",
      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738511501i/225673818._SX120_.jpg",
-     "state": "reading",
+     "state": "read",
      "pages": 764,
      "year": 2025,
-     "url": "https://www.amazon.ca/dp/B0DVRJ2B8P"
+     "url": "https://www.amazon.ca/dp/B0DVRJ2B8P",
+     "read": "2026-12"
     },
     {
      "n": 8,
      "title": "Dispute",
      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1746391830i/232863013._SX120_.jpg",
-     "state": "out",
-     "year": 2025
+     "state": "next",
+     "year": 2025,
+     "url": "https://www.amazon.ca/dp/B0F7GTJG72"
     },
     {
      "n": 9,
