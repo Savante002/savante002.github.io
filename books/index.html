@@ -6,9 +6,23 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0e33">
+<meta name="apple-mobile-web-app-title" content="Bookshelf">
 <title>Bookshelf</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dotgothic16-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Put the saved skin on before the first paint, so the page never flashes the wrong colours.
+(function () {
+  try {
+    var skin = localStorage.getItem('shelf.skin'), bar = { dungeon: '#1c060a', terminal: '#030b06' }[skin];
+    if (!bar) return;
+    document.documentElement.setAttribute('data-skin', skin);
+    document.querySelector('meta[name="theme-color"]').content = bar;
+  } catch (e) {}
+})();
+</script>
 <style>
 @font-face { font-family: "DotGothic16"; src: url("fonts/dotgothic16-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "M PLUS Rounded 1c"; src: url("fonts/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -24,9 +38,27 @@
   --ink: #f6f7ff;
   --dim: #b7c0f3;
   --gold: #ffd04d;      /* XP, level, what's next */
+  --gold-dim: #d9a622;
+  --on-gold: #2a1c00;   /* text on gold */
   --mana: #7de2ff;      /* progress, links */
+  --cover-a: #24349f;   /* a cover with no picture */
+  --cover-b: #121a63;
+  --edge: rgba(238, 241, 255, .28);
+  --edge-strong: rgba(238, 241, 255, .5);
+  --track: rgba(6, 8, 34, .55);
   --dot: "DotGothic16", "M PLUS Rounded 1c", monospace;
   --body: "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+/* Skins: the same windows in other colours. The choice stays in the visitor's browser. */
+:root[data-skin="dungeon"] {
+  --void: #1c060a; --deep: #100306; --win-a: #9a2028; --win-b: #530e15; --frame: #ffeceb;
+  --ink: #fff7f5; --dim: #f8cbc6; --mana: #ffd9d2; --cover-a: #8f2027; --cover-b: #4a0d12;
+  --edge: rgba(255, 236, 235, .28); --edge-strong: rgba(255, 236, 235, .5); --track: rgba(16, 3, 6, .55);
+}
+:root[data-skin="terminal"] {
+  --void: #030b06; --deep: #010502; --win-a: #10401f; --win-b: #082311; --frame: #9dffb8;
+  --ink: #e6ffec; --dim: #93d8a6; --mana: #5cf08a; --cover-a: #124a24; --cover-b: #092a14;
+  --edge: rgba(157, 255, 184, .28); --edge-strong: rgba(157, 255, 184, .5); --track: rgba(1, 5, 2, .55);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -68,7 +100,7 @@ img { display: block; }
 .xp { height: 18px; border: 2px solid var(--frame); border-radius: 4px; background: var(--deep); overflow: hidden; }
 .xp i {
   display: block; height: 100%; width: 0;
-  background: repeating-linear-gradient(90deg, var(--gold) 0 6px, #d9a622 6px 8px);
+  background: repeating-linear-gradient(90deg, var(--gold) 0 6px, var(--gold-dim) 6px 8px);
   transition: width 1s cubic-bezier(.2, .8, .2, 1) .35s;
 }
 .xp-line { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0 0; font-size: 12.5px; color: var(--dim); }
@@ -102,8 +134,8 @@ img { display: block; }
 .tile { display: block; text-decoration: none; min-width: 0; -webkit-tap-highlight-color: transparent; }
 .cover {
   position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 5px;
-  background: linear-gradient(160deg, #24349f, #121a63);
-  border: 2px solid rgba(238, 241, 255, .28); box-shadow: 0 0 0 2px var(--deep);
+  background: linear-gradient(160deg, var(--cover-a), var(--cover-b));
+  border: 2px solid var(--edge); box-shadow: 0 0 0 2px var(--deep);
   transition: transform .1s ease, border-color .1s ease;
 }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
@@ -111,8 +143,11 @@ a.tile:hover .cover, a.tile:focus-visible .cover, a.mini:hover .cover, a.mini:fo
 a.tile:active .cover, a.mini:active .cover { transform: scale(.96); }
 .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font: 400 14px/1.3 var(--dot); color: var(--dim); overflow: hidden; overflow-wrap: anywhere; }
 .badge, .tag { position: absolute; left: 5px; padding: 3px 7px 4px; border-radius: 999px; font: 800 10.5px/1 var(--body); letter-spacing: .2px; }
-.badge { top: 5px; background: var(--gold); color: #2a1c00; }
-.tag { bottom: 5px; background: var(--deep); color: var(--ink); border: 1px solid rgba(238, 241, 255, .5); }
+.badge { top: 5px; background: var(--gold); color: var(--on-gold); }
+.tag { bottom: 5px; background: var(--deep); color: var(--ink); border: 1px solid var(--edge-strong); }
+.tag.pct { bottom: 13px; }
+.pbar { position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 8px; background: var(--deep); border-top: 1px solid var(--edge-strong); }
+.pbar i { display: block; height: 100%; background: var(--gold); }
 .tile-name { margin: 8px 0 0; font-weight: 800; font-size: 12.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tile-sub { margin: 2px 0 0; color: var(--dim); font-size: 11.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -150,7 +185,7 @@ a.tile:active .cover, a.mini:active .cover { transform: scale(.96); }
 .lines { list-style: none; margin: 0; padding: 0; }
 .lines li { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 2.4em; gap: 10px; align-items: center; padding: 5px 0; font-size: 13.5px; }
 .lines li > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lines .track { height: 10px; background: rgba(6, 8, 34, .55); border-radius: 2px; overflow: hidden; }
+.lines .track { height: 10px; background: var(--track); border-radius: 2px; overflow: hidden; }
 .lines .track i { display: block; height: 100%; background: var(--mana); border-radius: 2px; }
 .lines .num { font-size: 16px; text-align: right; }
 .feats { margin: 0; }
@@ -172,7 +207,7 @@ a.tile:active .cover, a.mini:active .cover { transform: scale(.96); }
 .premise { margin: 14px 0 0; max-width: 62ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
 .btn { display: inline-block; padding: 9px 14px 10px; border-radius: 6px; font: 400 16px/1.2 var(--dot); text-decoration: none; text-align: center; border: 2px solid var(--frame); color: var(--ink); background: var(--deep); }
-.btn.go { background: var(--gold); border-color: var(--gold); color: #2a1c00; box-shadow: 0 0 0 2px var(--deep); }
+.btn.go { background: var(--gold); border-color: var(--gold); color: var(--on-gold); box-shadow: 0 0 0 2px var(--deep); }
 .btn:active { transform: translateY(1px); }
 .progress { margin: 18px 0 0; padding-top: 14px; border-top: 2px dotted rgba(255, 255, 255, .35); }
 .progress p { margin: 0 0 8px; font-size: 13.5px; }
@@ -189,10 +224,71 @@ a.tile:active .cover, a.mini:active .cover { transform: scale(.96); }
 .mini.read .cover img { opacity: .55; }
 .mini.planned .cover { border-style: dashed; background: none; box-shadow: none; }
 .mini.now .cover { border-color: var(--gold); border-width: 2px; }
-.mark { position: absolute; right: 4px; bottom: 4px; padding: 2px 6px 3px; border-radius: 999px; font: 800 10px/1 var(--body); background: var(--deep); color: var(--ink); border: 1px solid rgba(238, 241, 255, .5); }
-.mark.now { background: var(--gold); color: #2a1c00; border-color: var(--gold); }
+.mark { position: absolute; right: 4px; bottom: 4px; padding: 2px 6px 3px; border-radius: 999px; font: 800 10px/1 var(--body); background: var(--deep); color: var(--ink); border: 1px solid var(--edge-strong); }
+.mark.now { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
 .mini-n { margin: 5px 0 0; font: 400 16px/1.1 var(--dot); }
 .mini-t { margin: 1px 0 0; color: var(--dim); font-size: 11px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Title line and skin switch in the status window */
+.rank { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; color: var(--dim); font-size: 12.5px; }
+.rank b { font: 400 16px/1.2 var(--dot); color: var(--gold); }
+.skins { position: absolute; top: -15px; right: 12px; display: flex; background: var(--deep); border: 2px solid var(--frame); border-radius: 6px; overflow: hidden; }
+.skins button { display: flex; align-items: center; justify-content: center; width: 32px; height: 25px; padding: 0; border: 0; background: none; cursor: pointer; }
+.skins i { display: block; width: 14px; height: 14px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
+.skins button[aria-pressed="true"] { background: rgba(255, 255, 255, .16); }
+.skins button[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--gold); }
+
+/* A book in progress */
+.book-prog { height: 12px; max-width: 260px; margin-top: 9px; }
+.book-prog i { transition: none; }
+
+/* Coming soon */
+.soon .row a { grid-template-columns: 62px minmax(0, 1fr); }
+.when { text-align: center; }
+.when b { display: block; font: 400 24px/1 var(--dot); color: var(--gold); }
+.when small { display: block; margin-top: 3px; color: var(--dim); font-size: 11px; line-height: 1.2; }
+.row-sub { margin: 1px 0 0; color: var(--dim); font-size: 12px; }
+
+/* System log */
+.log { list-style: none; margin: 0; padding: 0; }
+.log-line { display: grid; grid-template-columns: 4.9em minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 6px; font-size: 13.5px; text-decoration: none; border-bottom: 2px dotted rgba(255, 255, 255, .18); border-radius: 6px; }
+a.log-line:hover, a.log-line:focus-visible { background: rgba(255, 255, 255, .06); }
+.log-when { color: var(--dim); font-size: 14px; white-space: nowrap; }
+.log-text b { font-weight: 800; }
+.log-row.done b { color: var(--mana); }
+.log-row.out b, .log-row.level .log-text { color: var(--gold); }
+.log-row.level b { font: 400 16px/1.2 var(--dot); margin-right: 2px; }
+.log-xp { color: var(--gold); font-size: 14px; white-space: nowrap; }
+button.btn { cursor: pointer; }
+.more { margin-top: 14px; }
+
+/* Titles */
+.titles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 620px) { .titles { grid-template-columns: 1fr 1fr; } }
+.title { padding: 10px 12px 9px; background: linear-gradient(180deg, var(--win-a), var(--win-b)); border: 2px solid var(--frame); border-radius: 8px; box-shadow: 0 0 0 2px var(--deep); }
+.title.locked { background: none; border: 2px dashed var(--edge-strong); box-shadow: none; }
+.title-top { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 11px; align-items: center; }
+.title-tier { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; font: 800 15px/1 var(--body); color: var(--on-gold); background: var(--gold); border-radius: 6px; box-shadow: 0 0 0 2px var(--deep); }
+.title.locked .title-tier { color: var(--dim); background: none; box-shadow: inset 0 0 0 2px var(--edge-strong); }
+.title-name { margin: 0; font: 400 16px/1.25 var(--dot); color: var(--gold); }
+.title.locked .title-name { color: var(--dim); }
+.title-goal { margin: 0; color: var(--dim); font-size: 12px; line-height: 1.35; }
+.title .track { height: 8px; margin-top: 10px; background: var(--track); border-radius: 2px; overflow: hidden; }
+.title .track i { display: block; height: 100%; background: var(--mana); border-radius: 2px; }
+.title-next { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 4px 0 0; color: var(--dim); font-size: 11.5px; }
+.title-next span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title-next .num { flex: none; font-size: 13px; color: var(--ink); }
+
+/* A year in books */
+.entry-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.years { display: flex; background: var(--deep); border: 2px solid var(--frame); border-radius: 6px; overflow: hidden; }
+.years a { padding: 6px 11px 7px; font: 400 16px/1.3 var(--dot); color: var(--dim); text-decoration: none; }
+.years a[aria-current] { background: var(--frame); color: var(--deep); }
+.recap .win-title:focus { outline: none; }
+.recap .lead { margin: 0; color: var(--dim); font-size: 13px; }
+.recap .attrs { margin-top: 12px; }
+.recap .bars { height: 120px; margin-top: 20px; }
+.recap .feats { margin-top: 14px; padding-top: 6px; border-top: 2px dotted rgba(255, 255, 255, .35); }
 
 .msg { color: var(--dim); padding: 30px 0; }
 footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; }
@@ -220,7 +316,11 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
   var SEARCH = 'https://www.amazon.ca/s?i=digital-text&k=';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var STATUS = { reading: 'Reading', ready: 'Next book is out', 'caught-up': 'Caught up', 'not-started': 'Not started' };
-  var data, stats, homeScroll = 0, cameFromHome = false, chartMode = 'books';
+  // Level reached and the rank it gives. tools/badge.py holds the same list.
+  var RANKS = [[1, 'F'], [5, 'E'], [10, 'D'], [15, 'C'], [20, 'B'], [25, 'A'], [30, 'S'], [40, 'SS'], [50, 'SSS']];
+  // Skin name, label, colour of the browser bar, colour of its button.
+  var SKINS = [['system', 'Blue system', '#0a0e33', '#3a55e0'], ['dungeon', 'Red dungeon', '#1c060a', '#c9353f'], ['terminal', 'Green terminal', '#030b06', '#2fbf5c']];
+  var data, stats, homeScroll = 0, chartMode = 'books', trail = [], swapping = false, shown = '', scrollAt = {};
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(tag, cls, text) {
@@ -273,6 +373,19 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
   function waiting(series) {
     return series.books.filter(function (b) { return b.state === 'next' || b.state === 'out'; }).length;
   }
+  function midnight() {
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+  function daysUntil(iso) { return Math.round((new Date(iso + 'T00:00:00').getTime() - midnight()) / 86400000); }
+  // A series in progress that has not moved for a while goes on the On hold shelf.
+  function onHold(series) { return series.status === 'reading' && -daysUntil(series.activity) > (data.hold_days || 90); }
+  function statusText(series) { return onHold(series) ? 'On hold' : STATUS[series.status] || 'To check'; }
+  function shortDay(iso) {
+    var p = iso.split('-');
+    return MONTHS[+p[1] - 1] + ' ' + (+p[2]) + (+p[0] === new Date().getFullYear() ? '' : ', ' + p[0]);
+  }
+  function plural(n, word) { return fmt(n) + ' ' + word + (n === 1 ? '' : 's'); }
 
   // Covers: Goodreads serves any size from one file, so ask for the size the slot needs.
   function cover(series, book, height) {
@@ -357,6 +470,17 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
     s.levelNext = (s.level + 1) * (s.level + 1) * 100;
     s.best = null;
     Object.keys(s.months).forEach(function (m) { if (!s.best || s.months[m].books > s.best.books) s.best = { month: m, books: s.months[m].books }; });
+    // Longest run of months in a row with a book finished.
+    var run = 0, prev = null;
+    s.streak = 0;
+    Object.keys(s.months).filter(function (m) { return s.months[m].books > 0; }).sort().forEach(function (m) {
+      var at = +m.slice(0, 4) * 12 + +m.slice(5);
+      run = prev !== null && at === prev + 1 ? run + 1 : 1;
+      prev = at;
+      if (run > s.streak) s.streak = run;
+    });
+    s.caught = data.series.filter(function (x) { return x.status === 'caught-up'; }).length;
+    s.rank = RANKS.filter(function (r) { return s.level >= r[0]; }).pop();
     return s;
   }
   function duration(hours) {
@@ -377,6 +501,11 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
   function renderStatus() {
     var box = document.getElementById('status'), s = stats;
     document.getElementById('loading').remove();
+    var title = null;
+    if (s.rank) {
+      title = el('p', 'rank');
+      add(title, el('span', null, 'Title'), el('b', null, s.rank[1] + '-Rank Reader'));
+    }
     var lv = el('p', 'lv'), n = el('span', 'num', reduce ? String(s.level) : '1');
     var note = el('span', 'lv-note');
     add(note, document.createTextNode(fmt(s.levelNext - s.pages) + ' pages'), el('br'), document.createTextNode('to level ' + (s.level + 1)));
@@ -397,7 +526,7 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
       attr('Mean score', s.mean.toFixed(2), 'of 5'),
       attr('Series', String(data.series.length)),
       attr('Books waiting', fmt(s.waiting), '≈ ' + back.n + ' ' + back.unit));
-    add(box, lv, xp, line, dl);
+    add(box, skinSwitch(), title, lv, xp, line, dl);
     var pct = Math.max(2, Math.min(100, (s.pages - s.levelFloor) / (s.levelNext - s.levelFloor) * 100));
     if (reduce) { fill.style.width = pct + '%'; return; }
     box.classList.add('opening');
@@ -410,6 +539,31 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
       if (k < 1) requestAnimationFrame(tick);
     });
   }
+  function setSkin(name, box) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (name === 'system') document.documentElement.removeAttribute('data-skin');
+    else document.documentElement.setAttribute('data-skin', name);
+    SKINS.forEach(function (k) { if (k[0] === name && meta) meta.content = k[2]; });
+    try { localStorage.setItem('shelf.skin', name); } catch (e) { /* the skin just won't be remembered */ }
+    Array.prototype.forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-skin') === name)); });
+  }
+  function skinSwitch() {
+    var box = el('div', 'skins'), now = document.documentElement.getAttribute('data-skin') || 'system';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Skin');
+    SKINS.forEach(function (k) {
+      var b = el('button'), dot = el('i');
+      b.type = 'button';
+      b.title = k[1];
+      b.setAttribute('aria-label', k[1] + ' skin');
+      b.setAttribute('data-skin', k[0]);
+      b.setAttribute('aria-pressed', String(k[0] === now));
+      dot.style.background = k[3];
+      b.addEventListener('click', function () { setSkin(k[0], box); });
+      box.appendChild(add(b, dot));
+    });
+    return box;
+  }
   function tile(series, book, extra) {
     var a = el('a', 'tile');
     a.href = '#/s/' + series.id;
@@ -417,6 +571,11 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
     var box = cover(series, book, 475);
     if (extra && isNew(book)) box.appendChild(el('span', 'badge', 'New'));
     if (extra && series._waiting > 1) box.appendChild(el('span', 'tag', series._waiting + ' waiting'));
+    if (book.state === 'reading' && book.progress) {
+      var bar = el('span', 'pbar'), fill = el('i');
+      fill.style.width = book.progress + '%';
+      add(box, el('span', 'tag pct', book.progress + '%'), add(bar, fill));
+    }
     add(a, box, el('p', 'tile-name', series.name));
     var sub = [label(series, book), book.title].filter(Boolean).join(': ');
     if (sub) a.appendChild(el('p', 'tile-sub', sub));
@@ -440,13 +599,157 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
       var read = series.books.filter(function (b) { return b.state === 'read'; }).length;
       var out = series.books.filter(released).length;
       a.href = '#/s/' + series.id;
-      add(meta, el('span', null, series.author + ', ' + STATUS[series.status].toLowerCase()), el('span', 'num', read + '/' + out));
+      add(meta, el('span', null, series.author + ', ' + statusText(series).toLowerCase()), el('span', 'num', read + '/' + out));
       add(text, el('p', 'row-name', series.name), meta, segs(series));
       add(a, cover(series, focusBook(series), 180), text);
       ul.appendChild(add(li, a));
     });
     return add(sec, head, el('p', 'hint', 'Every series, most recent first. One segment per book.'), ul);
   }
+  function countdown(due) {
+    if (!due) return ['TBA', 'no date yet'];
+    var d = daysUntil(due);
+    if (d < 0) return ['Soon', 'any day now'];
+    if (d === 0) return ['Now', 'out today'];
+    if (d <= 60) return [String(d), d === 1 ? 'day' : 'days'];
+    return [String(Math.round(d / 30.44)), 'months'];
+  }
+  function comingSoon() {
+    var items = [];
+    data.series.forEach(function (series) {
+      series.books.forEach(function (b) { if (b.state === 'planned') items.push({ series: series, book: b }); });
+    });
+    if (!items.length) return null;
+    items.sort(function (a, b) {
+      var x = a.book.due || '9999', y = b.book.due || '9999';
+      return x < y ? -1 : x > y ? 1 : 0;
+    });
+    var sec = el('section', 'shelf'), head = el('div', 'shelf-head'), ul = el('ul', 'rows soon');
+    sec.id = 'soon';
+    add(head, el('h2', null, 'Coming soon'), el('span', null, String(items.length)));
+    items.forEach(function (it) {
+      var li = el('li', 'row'), a = el('a'), when = el('span', 'when'), text = el('div'), c = countdown(it.book.due);
+      var name = bookName(it.series, it.book);
+      a.href = '#/s/' + it.series.id;
+      add(when, el('b', null, c[0]), el('small', null, c[1]));
+      add(text, el('p', 'row-name', it.series.name),
+        el('p', 'row-sub', [name === it.series.name ? '' : name, it.book.due ? day(it.book.due) : ''].filter(Boolean).join(', ')));
+      ul.appendChild(add(li, add(a, when, text)));
+    });
+    return add(sec, head, el('p', 'hint', 'Announced books in these series, soonest first.'), ul);
+  }
+
+  // Everything the log can tell comes from the books: when they were finished, started and released.
+  // Walking the finished books in order also gives the day, or the month, each level was reached.
+  function events() {
+    var list = [], steps = [], pages = 0, level = 0, lastUp = null, u = data.unlisted || {};
+    Object.keys(u.months || {}).forEach(function (m) { steps.push({ at: m + '-00', pages: u.months[m][1] }); });
+    data.series.forEach(function (series) {
+      series.books.forEach(function (b) {
+        if (b.state === 'read' && (b.finished || b.read)) steps.push({ at: b.finished || b.read + '-00', pages: b.pages || 0, series: series, book: b, kind: 'done' });
+        if (b.state === 'reading' && b.started) list.push({ at: b.started, series: series, book: b, kind: 'start' });
+        if (b.released && b.state !== 'planned') list.push({ at: b.released, series: series, book: b, kind: 'out' });
+      });
+    });
+    steps.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    steps.forEach(function (step) {
+      pages += step.pages;
+      if (step.kind) list.push(step);
+      var now = Math.floor(Math.sqrt(pages / 100));
+      if (now > level) {
+        if (lastUp && lastUp.at === step.at) lastUp.level = now;
+        else list.push(lastUp = { at: step.at, kind: 'level', level: now });
+      }
+      level = now;
+    });
+    list.forEach(function (e, i) { e.i = i; });
+    return list.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : b.i - a.i; });
+  }
+  function logRow(e) {
+    var li = el('li', 'log-row ' + e.kind), when = el('span', 'log-when num'), text = el('span', 'log-text'), line;
+    when.textContent = e.at.slice(8) === '00' ? monthName(e.at.slice(0, 7), true) : shortDay(e.at);
+    if (e.kind === 'level') {
+      add(text, el('b', null, 'Level up'), document.createTextNode(' Reached level ' + e.level));
+      return add(li, add(el('div', 'log-line'), when, text));
+    }
+    var what = e.kind === 'done' ? 'Finished' : e.kind === 'start' ? 'Started' : 'New release';
+    add(text, el('b', null, what), document.createTextNode(' ' + e.series.name + (label(e.series, e.book) ? ', ' + label(e.series, e.book) : '')));
+    line = el('a', 'log-line');
+    line.href = '#/s/' + e.series.id;
+    add(line, when, text, e.kind === 'done' && e.pages ? pix(el('span', 'log-xp num'), '+' + fmt(e.pages) + ' XP') : null);
+    return add(li, line);
+  }
+  function systemLog() {
+    var all = events().slice(0, 30), first = 8;
+    if (!all.length) return null;
+    var sec = el('section', 'shelf'), head = el('div', 'shelf-head'), ol = el('ol', 'log');
+    sec.id = 'log';
+    add(head, el('h2', null, 'System log'));
+    all.forEach(function (e, i) {
+      var li = logRow(e);
+      li.hidden = i >= first;
+      ol.appendChild(li);
+    });
+    add(sec, head, el('p', 'hint', 'Lately on the shelf: books finished, new releases, levels gained.'), ol);
+    if (all.length > first) {
+      var more = el('button', 'btn more', 'Show more');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', function () {
+        var open = more.getAttribute('aria-expanded') !== 'true';
+        Array.prototype.forEach.call(ol.children, function (li, i) { li.hidden = !open && i >= first; });
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Show less' : 'Show more';
+      });
+      sec.appendChild(more);
+    }
+    return sec;
+  }
+
+  // Titles: each line is one thing counted, and the tiers it earns.
+  function titleLines() {
+    var s = stats;
+    return [
+      { value: s.level, goal: 'Reach level {n}', tiers: RANKS.slice(1).map(function (r) { return [r[0], r[1] + '-Rank Reader']; }) },
+      { value: s.books, goal: 'Finish {n} books', tiers: [[10, 'Initiate'], [25, 'Bookworm'], [50, 'Veteran'], [100, 'Centurion'], [150, 'Elite'], [200, 'Master'], [300, 'Grandmaster'], [500, 'Legend']] },
+      { value: s.pages, goal: 'Read {n} pages', tiers: [[5000, 'Page Turner'], [10000, 'Page Hunter'], [25000, 'Tome Eater'], [50000, 'Library Raider'], [100000, 'Archive Breaker'], [250000, 'World Reader']] },
+      { value: Math.floor(s.hours), goal: 'Read for {n} hours', tiers: [[100, 'Lost in a Book'], [250, 'Deep Diver'], [500, 'Time Mage'], [1000, 'Chronomancer'], [2000, 'Master of Hours']] },
+      { value: s.best ? s.best.books : 0, goal: 'Finish {n} books in one month', tiers: [[5, 'Binge Reader'], [10, 'Marathoner'], [20, 'Berserker'], [30, 'Unstoppable']] },
+      { value: s.streak, goal: 'Finish a book {n} months in a row', tiers: [[3, 'On a Roll'], [6, 'Steady Reader'], [12, 'Year Unbroken'], [24, 'Relentless']] },
+      { value: s.longestRun ? s.longestRun.books : 0, goal: 'Read {n} books of one series', tiers: [[3, 'Hooked'], [5, 'Follower'], [10, 'Loyal'], [15, 'Devoted'], [20, 'Zealot'], [30, 'Until the End']] },
+      { value: data.series.length, goal: 'Keep {n} series on the shelf', tiers: [[5, 'Sampler'], [10, 'Explorer'], [25, 'Wanderer'], [50, 'Multiverse Traveler']] },
+      { value: s.longest ? s.longest.pages : 0, goal: 'Finish a book of {n} pages or more', tiers: [[500, 'Big Book'], [800, 'Tome Slayer'], [1000, 'Doorstopper']] },
+      { value: s.scores[5] || 0, goal: 'Give {n} books five stars', tiers: [[10, 'Fan'], [50, 'Five-Star Hunter'], [100, 'Hall of Fame']] },
+      { value: Object.keys(s.formats).length, goal: 'Finish books in {n} formats', tiers: [[2, 'Dual Class'], [3, 'Omnivore']] },
+      { value: s.caught, goal: 'Be caught up on {n} series', tiers: [[1, 'Caught Up'], [5, 'Waiting Room']] }
+    ];
+  }
+  function titles() {
+    var sec = el('section', 'shelf'), head = el('div', 'shelf-head'), ul = el('ul', 'titles'), earned = 0, total = 0;
+    var tier = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    sec.id = 'titles';
+    titleLines().forEach(function (f) {
+      var got = f.tiers.filter(function (k) { return f.value >= k[0]; }), cur = got[got.length - 1], next = f.tiers[got.length];
+      var li = el('li', 'title' + (cur ? '' : ' locked')), top = el('div', 'title-top'), text = el('div');
+      earned += got.length;
+      total += f.tiers.length;
+      add(text, el('p', 'title-name', (cur || next)[1]), el('p', 'title-goal', (cur ? '' : 'Locked. ') + f.goal.replace('{n}', fmt((cur || next)[0]))));
+      li.appendChild(add(top, el('span', 'title-tier', cur ? tier[got.length] || String(got.length) : '?'), text));
+      if (next) {
+        var track = el('div', 'track'), fill = el('i'), line = el('p', 'title-next');
+        fill.style.width = (f.value ? Math.max(2, Math.min(100, f.value / next[0] * 100)) : 0) + '%';
+        add(line, el('span', null, cur ? 'Next: ' + next[1] : 'Progress'), pix(el('span', 'num'), fmt(f.value) + ' / ' + fmt(next[0])));
+        add(li, add(track, fill), line);
+      } else {
+        li.appendChild(el('p', 'title-next', 'Highest tier reached.'));
+      }
+      ul.appendChild(li);
+    });
+    add(head, el('h2', null, 'Titles'), el('span', null, earned + '/' + total));
+    sec._earned = earned;
+    return add(sec, head, el('p', 'hint', 'Earned by reading. The bar shows the way to the next tier.'), ul);
+  }
+
   function lines(rows) {
     var ul = el('ul', 'lines'), max = 0;
     rows.forEach(function (r) { max = Math.max(max, r[1]); });
@@ -534,23 +837,39 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
     dl.appendChild(feat('Five-star rate', Math.round(s.fiveRate * 100) + '%', 'of rated books'));
     feats.appendChild(dl);
     add(grid, scores, lengths, formats, authors);
-    return add(sec, head, el('p', 'hint', 'Counted from every book finished so far.'), chart(), grid, feats);
+    var year = recapYear(), more = null;
+    if (year) {
+      more = el('div', 'actions');
+      var link = el('a', 'btn', 'See the ' + year + ' recap');
+      link.href = '#/y/' + year;
+      more.appendChild(link);
+    }
+    return add(sec, head, el('p', 'hint', 'Counted from every book finished so far.'), chart(), grid, feats, more);
   }
   function renderHome() {
     var body = document.getElementById('home-body'), menu = el('nav', 'win menu');
     var by = function (status) { return data.series.filter(function (s) { return s.status === status; }); };
-    var reading = by('reading').sort(byActivity), ready = by('ready'), fresh = by('not-started');
+    var reading = by('reading').filter(function (s) { return !onHold(s); }).sort(byActivity), held = by('reading').filter(onHold).sort(byActivity);
+    var ready = by('ready'), fresh = by('not-started'), soon = comingSoon(), earned = titles(), year = recapYear();
+    var months = Math.max(1, Math.round((data.hold_days || 90) / 30));
     ready.sort(function (a, b) {
       var an = isNew(focusBook(a)) ? 0 : 1, bn = isNew(focusBook(b)) ? 0 : 1;
       return an - bn || a._waiting - b._waiting || byActivity(a, b);
     });
     menu.setAttribute('aria-label', 'Sections');
-    [['#reading', 'Reading now', reading.length], ['#ready', 'Ready to read', ready.length], ['#library', 'Library', data.series.length], ['#stats', 'Stats', '']].forEach(function (m) {
+    var entries = [];
+    if (reading.length) entries.push(['#reading', 'Reading now', reading.length]);
+    if (ready.length) entries.push(['#ready', 'Ready to read', ready.length]);
+    if (soon) entries.push(['#soon', 'Coming soon', soon.querySelectorAll('li').length]);
+    if (held.length) entries.push(['#hold', 'On hold', held.length]);
+    entries.push(['#library', 'Library', data.series.length], ['#titles', 'Titles', earned._earned], ['#stats', 'Stats', '']);
+    if (year) entries.push(['#/y/' + year, year + ' recap', '']);
+    entries.forEach(function (m) {
       var a = el('a', null, m[1]);
       a.href = m[0];
       if (m[2] !== '') a.appendChild(el('span', null, String(m[2])));
-      a.addEventListener('click', function (e) {
-        var target = document.querySelector(m[0]);
+      if (m[0].charAt(1) !== '/') a.addEventListener('click', function (e) {
+        var target = document.getElementById(m[0].slice(1));
         if (!target) return;
         e.preventDefault();
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -560,11 +879,136 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
     add(body, menu,
       shelf('reading', 'Reading now', 'Books in progress. Tap a cover for the whole series.', reading, false),
       shelf('ready', 'Ready to read', 'The next book is out. Fewest books waiting first.', ready, true),
+      soon, systemLog(),
+      shelf('hold', 'On hold', 'Started, then no progress for over ' + months + (months === 1 ? ' month.' : ' months.'), held, false),
       shelf('tbr', 'Not started', 'On the list.', fresh, false),
-      library(), records());
+      library(), earned, records());
     var foot = document.getElementById('foot');
     foot.textContent = 'Covers come from Goodreads. Kindle buttons open the Amazon.ca Kindle store. Time read is an estimate at ' + (data.pace || 50) + ' pages an hour. Updated ' + day(data.updated) + '.';
     foot.hidden = false;
+  }
+
+  // ---------- a year in books ----------
+  function years() {
+    var seen = {};
+    Object.keys(stats.months).forEach(function (m) { if (stats.months[m].books) seen[m.slice(0, 4)] = true; });
+    return Object.keys(seen).sort();
+  }
+  function recapYear() {
+    var all = years(), now = data.updated.slice(0, 4);
+    return all.indexOf(now) >= 0 ? now : all[all.length - 1] || '';
+  }
+  function yearStats(year) {
+    var y = { year: year, months: [], books: 0, pages: 0, listed: [], series: {}, authors: {}, longest: null, best: null }, before = 0, m;
+    for (m = 1; m <= 12; m++) {
+      var key = year + '-' + ('0' + m).slice(-2), v = stats.months[key] || { books: 0, pages: 0 };
+      y.months.push({ key: key, books: v.books, pages: v.pages });
+      y.books += v.books;
+      y.pages += v.pages;
+      if (v.books && (!y.best || v.books > y.best.books)) y.best = { month: key, books: v.books };
+    }
+    Object.keys(stats.months).forEach(function (k) { if (k < year + '-01') before += stats.months[k].pages; });
+    y.from = Math.floor(Math.sqrt(before / 100));
+    y.to = Math.floor(Math.sqrt((before + y.pages) / 100));
+    y.hours = y.pages / (data.pace || 50);
+    data.series.forEach(function (series) {
+      series.books.forEach(function (b) {
+        if (b.state !== 'read' || (b.read || '').slice(0, 4) !== String(year)) return;
+        var e = y.series[series.id] || (y.series[series.id] = { series: series, books: 0, pages: 0, last: b });
+        y.listed.push({ series: series, book: b, at: b.finished || b.read + '-00' });
+        e.books++;
+        e.pages += b.pages || 0;
+        e.last = b;
+        y.authors[series.author] = (y.authors[series.author] || 0) + 1;
+        if (b.pages && (!y.longest || b.pages > y.longest.pages)) y.longest = { pages: b.pages, name: series.name + (label(series, b) ? ', ' + label(series, b) : '') };
+      });
+    });
+    y.listed.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    y.top = Object.keys(y.series).map(function (id) { return y.series[id]; }).sort(function (a, b) { return b.books - a.books || b.pages - a.pages; });
+    return y;
+  }
+  function backLink() {
+    var prev = trail.length > 1 ? trail[trail.length - 2] : '', y = /^#\/y\/(\d{4})$/.exec(prev);
+    var back = el('a', 'back', y ? '◀ Back to the ' + y[1] + ' recap' : '◀ Back to the shelf');
+    back.href = prev || '#/';
+    back.addEventListener('click', function (e) {
+      if (trail.length > 1) { e.preventDefault(); history.back(); }
+    });
+    return back;
+  }
+  function renderYear(year) {
+    var main = document.getElementById('entry'), y = yearStats(year), all = years().slice(-4), nav = null;
+    main.textContent = '';
+    if (all.length > 1) {
+      nav = el('nav', 'years');
+      nav.setAttribute('aria-label', 'Year');
+      all.forEach(function (k) {
+        var a = el('a', null, k);
+        a.href = '#/y/' + k;
+        if (k === String(year)) a.setAttribute('aria-current', 'page');
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (k === String(year)) return;
+          swapping = true;   // another year takes this one's place, so Back still leads out of the recap
+          location.replace('#/y/' + k);
+        });
+        nav.appendChild(a);
+      });
+    }
+    var w = el('section', 'win recap'), h1 = el('h1', 'win-title', year + ' in books'), dl = el('dl', 'attrs'), feats = el('dl', 'feats');
+    var time = duration(y.hours), bars = el('div', 'bars'), labels = el('div', 'bar-labels'), max = 0;
+    h1.tabIndex = -1;
+    add(dl,
+      attr('Books finished', fmt(y.books)),
+      attr('Pages read', fmt(y.pages)),
+      attr('Time read', time.n, time.unit),
+      attr('Levels gained', '+' + (y.to - y.from), 'Lv ' + y.from + ' to ' + y.to));
+    y.months.forEach(function (m) { max = Math.max(max, m.books); });
+    y.months.forEach(function (m) {
+      var col = el('div'), bar = el('i', m.books ? null : 'zero');
+      bar.style.height = (m.books ? Math.max(3, m.books / max * 100) : 0) + '%';
+      if (m.books) col.appendChild(el('b', null, String(m.books)));
+      col.title = monthName(m.key, true) + ': ' + plural(m.books, 'book');
+      bars.appendChild(add(col, bar));
+      labels.appendChild(el('span', null, monthName(m.key)));
+    });
+    bars.setAttribute('role', 'img');
+    bars.setAttribute('aria-label', 'Books finished each month: ' + y.months.map(function (m) { return monthName(m.key) + ' ' + m.books; }).join(', '));
+    if (y.best) feats.appendChild(feat('Biggest month', plural(y.best.books, 'book'), monthName(y.best.month, true)));
+    if (y.longest) feats.appendChild(feat('Longest book', fmt(y.longest.pages) + ' pages', y.longest.name));
+    if (y.top.length) feats.appendChild(feat('Most read series', plural(y.top[0].books, 'book'), y.top[0].series.name));
+    var writer = Object.keys(y.authors).sort(function (a, b) { return y.authors[b] - y.authors[a]; })[0];
+    if (writer) feats.appendChild(feat('Most read author', plural(y.authors[writer], 'book'), writer));
+    add(w, h1, el('p', 'lead', String(year) === data.updated.slice(0, 4) ? 'The year so far, up to ' + day(data.updated) + '.' : 'The whole year.'), dl, bars, labels, feats);
+
+    var best = null, wall = null;
+    if (y.top.length > 1) {
+      var grid = el('div', 'grid');
+      best = el('section', 'shelf');
+      y.top.slice(0, 3).forEach(function (k) {
+        var a = el('a', 'tile');
+        a.href = '#/s/' + k.series.id;
+        add(a, cover(k.series, k.last, 475), el('p', 'tile-name', k.series.name),
+          el('p', 'tile-sub', plural(k.books, 'book') + (k.pages ? ', ' + fmt(k.pages) + ' pages' : '')));
+        grid.appendChild(a);
+      });
+      add(best, add(el('div', 'shelf-head'), el('h2', null, 'Most read series')), el('p', 'hint', 'By books finished in ' + year + '.'), grid);
+    }
+    if (y.listed.length) {
+      var ul = el('ul', 'books');
+      wall = el('section', 'shelf');
+      y.listed.forEach(function (it) {
+        var a = el('a', 'mini');
+        a.href = '#/s/' + it.series.id;
+        a.setAttribute('aria-label', it.series.name + (label(it.series, it.book) ? ', ' + label(it.series, it.book) : '') + '. Open the series.');
+        add(a, cover(it.series, it.book, 240), el('p', 'mini-t', it.series.name + (it.series.label ? ' ' + it.book.n : '')));
+        ul.appendChild(add(el('li'), a));
+      });
+      add(wall, add(el('div', 'shelf-head'), el('h2', null, 'Covers of the year')), el('p', 'hint', 'In the order they were finished. Tap a cover to open its series.'), ul);
+    }
+    add(main, add(el('div', 'entry-bar'), backLink(), nav), w, best, wall);
+    document.title = year + ' in books | Bookshelf';
+    return h1;
   }
 
   // ---------- one series ----------
@@ -573,21 +1017,25 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
     var read = series.books.filter(function (b) { return b.state === 'read'; }).length;
     var out = series.books.filter(released).length, left = waiting(series);
     main.textContent = '';
-    var back = el('a', 'back', '◀ Back to the shelf');
-    back.href = '#/';
-    back.addEventListener('click', function (e) {
-      if (cameFromHome) { e.preventDefault(); history.back(); }
-    });
+    var back = backLink();
     var w = el('section', 'win'), top = el('div', 'entry-top'), text = el('div');
     var h1 = el('h1', null, series.name);
     h1.tabIndex = -1;
-    var state = book.state === 'reading' ? 'Reading now' : book.state === 'next' ? (read ? 'Next up' : 'First book, not started') : 'Latest book read';
-    var facts = [state];
+    var state = book.state === 'reading' ? (onHold(series) ? 'On hold' : 'Reading now') : book.state === 'next' ? (read ? 'Next up' : 'First book, not started') : 'Latest book read';
+    var facts = [state], share = book.state === 'reading' && book.progress ? book.progress : 0;
+    if (share) facts.push(share + '% read');
     if (book.pages) facts.push(fmt(book.pages) + ' pages');
     if (book.released) facts.push('out since ' + day(book.released));
     add(text, h1, el('p', 'entry-by', series.author + ', ' + series.format.toLowerCase()),
       bookName(series, book) === series.name ? null : el('p', 'entry-book', bookName(series, book)),
       el('p', 'entry-state', facts.join(', ')));
+    if (share) {
+      var meter = el('div', 'xp book-prog'), part = el('i');
+      part.style.width = share + '%';
+      meter.setAttribute('role', 'img');
+      meter.setAttribute('aria-label', share + '% of the book read');
+      text.appendChild(add(meter, part));
+    }
     add(top, cover(series, book, 475), text);
     var actions = el('div', 'actions'), go = el('a', 'btn go', 'Open on Kindle');
     go.href = kindle(series, book);
@@ -630,7 +1078,7 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
         m.setAttribute('aria-label', bookName(series, b) + ', ' + (b.state === 'out' ? 'not read yet' : b.state) + '. Opens the Kindle store.');
       }
       if (b.state === 'read') mark = el('span', 'mark', '✓ Read');
-      if (b.state === 'reading') mark = el('span', 'mark now', 'Reading');
+      if (b.state === 'reading') mark = el('span', 'mark now', 'Reading' + (b.progress ? ' ' + b.progress + '%' : ''));
       if (b.state === 'next') mark = el('span', 'mark now', 'Next');
       if (b.state === 'out' && isNew(b)) mark = el('span', 'mark now', 'New');
       if (mark) box.appendChild(mark);
@@ -646,17 +1094,26 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
     return h1;
   }
 
-  // ---------- moving between the shelf and a series ----------
+  // ---------- moving between the shelf, a series and a year ----------
+  // `trail` lists the views opened one after the other inside the page, so Back knows where it leads.
   function route() {
     var home = document.getElementById('home'), entry = document.getElementById('entry');
-    var m = /^#\/s\/([a-z0-9-]+)/.exec(location.hash || '');
+    var hash = location.hash || '', here = /^#\/[sy]\//.test(hash) ? hash : '';
+    var m = /^#\/s\/([a-z0-9-]+)/.exec(hash), ym = /^#\/y\/(\d{4})$/.exec(hash);
     var series = m && data.series.filter(function (s) { return s.id === m[1]; })[0];
-    if (series) {
-      if (!home.hidden) { homeScroll = window.scrollY; }
-      var h1 = renderEntry(series);
+    var year = ym && years().indexOf(ym[1]) >= 0 ? ym[1] : '';
+    var wentBack = !swapping && trail.length > 1 && trail[trail.length - 2] === here;
+    if (home.hidden) scrollAt[shown] = window.scrollY; else homeScroll = window.scrollY;
+    if (swapping && trail.length) trail[trail.length - 1] = here;
+    else if (wentBack) trail.pop();
+    else if (trail[trail.length - 1] !== here) trail.push(here);
+    swapping = false;
+    shown = here;
+    if (series || year) {
+      var h1 = series ? renderEntry(series) : renderYear(year);
       home.hidden = true;
       entry.hidden = false;
-      window.scrollTo(0, 0);
+      window.scrollTo(0, wentBack ? scrollAt[here] || 0 : 0);
       h1.focus({ preventScroll: true });
       return;
     }
@@ -665,12 +1122,7 @@ footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; 
     home.hidden = false;
     document.title = 'Bookshelf';
     if (was) window.scrollTo(0, homeScroll);
-    cameFromHome = false;
   }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#/s/"]');
-    if (a && !document.getElementById('home').hidden) cameFromHome = true;
-  });
   window.addEventListener('hashchange', route);
 
   fetch('data.json', { cache: 'no-cache' })

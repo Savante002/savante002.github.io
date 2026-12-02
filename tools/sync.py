@@ -16,25 +16,31 @@ rows.json is a list with one object per tracker row:
     kindle_url   Kindle link of the book in progress or up next, or null
     shelf_cover  cover image URL of that same book, or null
     pages_read   rows with public=false only: pages read in the series so far
+    progress     optional: how far along the book in progress is, in percent (1 to 99)
     books        optional list of books seen this week, each
                  {"n": 18, "title": "", "cover": "https://...", "due": "YYYY-MM-DD",
-                  "released": "YYYY-MM-DD", "year": 2027, "pages": 640, "score": 5}
+                  "released": "YYYY-MM-DD", "year": 2027, "pages": 640, "score": 5,
+                  "finished": "YYYY-MM-DD", "started": "YYYY-MM-DD", "progress": 40}
                  Only "n" is required. Use it for new releases, announced books,
-                 and to give the page count of a book just started or finished.
+                 to give the page count of a book just started or finished, and
+                 to give the day a book was started or finished when it is not today.
     format, premise, goodreads   only read when the series is new to the page
 
 The script works out each book's state (read, reading, next, out, planned),
-keeps what the page already knows about a book, and refuses to write a file
-that names a series marked public=false.
+keeps what the page already knows about a book, notes the day a book is started
+or finished, and refuses to write a file that names a series marked public=false.
+It then redraws books/badge.png, the status picture, with tools/badge.py.
 """
 import datetime
 import json
+import os
 import re
 import sys
 import urllib.parse
 
 STATES = ("read", "reading", "next", "out", "planned")
-BOOK_FIELDS = ("title", "cover", "due", "released", "year", "pages", "score")
+BOOK_FIELDS = ("title", "cover", "due", "released", "year", "pages", "score", "finished", "started", "progress")
+DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SEARCH = "https://www.amazon.ca/s?i=digital-text&k="
 
 
@@ -155,10 +161,31 @@ def sync(data, rows, today):
                 b["state"] = "next"
             else:
                 b["state"] = "out"
-            if b["state"] == "read" and not b.get("read"):
-                b["read"] = month
-            if b["state"] != "read":
+            for field in ("finished", "started"):
+                if field in b and not DAY.match(str(b[field])):
+                    del b[field]
+            if b["state"] == "read":
+                if before not in (None, "read") and not b.get("finished"):
+                    b["finished"] = today
+                if not b.get("read"):
+                    b["read"] = (b.get("finished") or today)[:7]
+            else:
                 b.pop("read", None)
+                b.pop("finished", None)
+            if b["state"] == "reading":
+                if before != "reading" and not b.get("started"):
+                    b["started"] = today
+                if r.get("progress") is not None:
+                    b["progress"] = r["progress"]
+                share = b.get("progress")
+                if isinstance(share, (int, float)) and not isinstance(share, bool) and 0 < share < 100:
+                    b["progress"] = int(round(share))
+                else:
+                    b.pop("progress", None)
+            else:
+                b.pop("progress", None)
+                if b["state"] != "read":
+                    b.pop("started", None)
             if b["state"] != "planned" and b.get("due"):
                 if b["due"] <= today and not b.get("released"):
                     b["released"] = b["due"]
@@ -207,6 +234,13 @@ def main(argv):
     listed = sum(1 for s in data["series"] for b in s["books"] if b["state"] == "read")
     print("\n".join(log) if log else "no book changed state")
     print("series %d | books read %d listed + %d unlisted | updated %s" % (len(data["series"]), listed, data["unlisted"]["books"], today))
+    try:  # the data matters more than the picture: a failure here never stops a sync
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import badge
+        redrawn = badge.write(data, os.path.join(os.path.dirname(os.path.abspath(path)), "badge.png"), today)
+        print("badge.png " + ("redrawn" if redrawn else "unchanged"))
+    except Exception as error:
+        print("badge.png not redrawn: %s" % error)
 
 
 if __name__ == "__main__":
