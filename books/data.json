@@ -1,0 +1,2000 @@
+{
+ "updated": "2026-12-01",
+ "pace": 50,
+ "unlisted": {
+  "books": 37,
+  "pages": 3404,
+  "months": {
+   "2026-03": [
+    15,
+    1250
+   ],
+   "2026-04": [
+    22,
+    2154
+   ]
+  },
+  "scores": {
+   "4": 2,
+   "5": 33,
+   "3": 1
+  },
+  "years": {
+   "2022": 5,
+   "2018": 9,
+   "2019": 5,
+   "2020": 4,
+   "2021": 4,
+   "2023": 5,
+   "2024": 4,
+   "2025": 1
+  },
+  "lengths": {
+   "s": 36
+  }
+ },
+ "series": [
+  {
+   "id": "system-universe",
+   "key": "System Universe",
+   "name": "System Universe",
+   "author": "SunriseCV",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-08-30",
+   "premise": "Derek Hunt is pulled from Earth into a world run by a game-like System, with nobody to rely on but himself. Surviving alone makes him far stronger, and far stranger, than anyone he meets afterwards.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=System+Universe+SunriseCV",
+   "books": [
+    {
+     "n": 1,
+     "title": "System Change",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1658172758i/61588227._SY180_.jpg",
+     "state": "read",
+     "pages": 422,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2022
+    },
+    {
+     "n": 2,
+     "title": "Torith",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673203032i/63137388._SY180_.jpg",
+     "state": "read",
+     "pages": 508,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 3,
+     "title": "Savannah",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1676164000i/111171153._SY180_.jpg",
+     "state": "read",
+     "pages": 490,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 4,
+     "title": "Trials of Cydaria",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1692791409i/149613364._SY180_.jpg",
+     "state": "read",
+     "pages": 438,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 5,
+     "title": "System Interference",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1703954609i/195597909._SY180_.jpg",
+     "state": "read",
+     "pages": 412,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 6,
+     "title": "Indaria",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1718030398i/207595574._SY180_.jpg",
+     "state": "read",
+     "pages": 452,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 7,
+     "title": "Requirements",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1733901725i/214631265._SY180_.jpg",
+     "state": "read",
+     "pages": 672,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 8,
+     "title": "System Clash",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1762315358i/221761781._SY180_.jpg",
+     "state": "read",
+     "pages": 744,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 9,
+     "title": "System Origin",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1792742719i/243687635._SY180_.jpg",
+     "state": "next",
+     "year": 2026,
+     "released": "2026-11-04",
+     "url": "https://www.amazon.ca/dp/B0G1CYNKJV"
+    },
+    {
+     "n": 10,
+     "title": "Loomis",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1793380937i/262802553._SX120_.jpg",
+     "state": "planned",
+     "due": "2027-07-14"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/350019-system-universe"
+  },
+  {
+   "id": "nightmare-realm-summoner",
+   "key": "Nightmare Realm Summoner",
+   "name": "Nightmare Realm Summoner",
+   "author": "Actus",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-08-03",
+   "premise": "A LitRPG apocalypse where the hero's power is calling creatures out of a realm of nightmares. Survival means building a team and out-leveling a world full of monsters.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Nightmare+Realm+Summoner+Actus",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1757929091i/230846729._SX120_.jpg",
+     "state": "read",
+     "pages": 710,
+     "read": "2026-07",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759919823i/241455805._SX120_.jpg",
+     "state": "read",
+     "pages": 550,
+     "read": "2026-07",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1773564406i/244382890._SX120_.jpg",
+     "state": "read",
+     "pages": 710,
+     "read": "2026-08",
+     "score": 5,
+     "year": 2026
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1779406950i/249671633._SX120_.jpg",
+     "state": "next",
+     "released": "2026-10-07",
+     "url": "https://www.amazon.ca/dp/B0GSH58146"
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1790951802i/260184040._SX120_.jpg",
+     "state": "planned",
+     "due": "2027-04-07"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/427722-nightmare-realm-summoner"
+  },
+  {
+   "id": "hell-mode",
+   "key": "Hell Mode (light novel)",
+   "name": "Hell Mode",
+   "author": "Hamuo",
+   "format": "Light novel",
+   "label": "Vol.",
+   "status": "ready",
+   "activity": "2026-06-10",
+   "premise": "A gamer bored by easy games picks the hardest difficulty for his next life. He is reborn as a serf in a fantasy world, with a summoner class that takes forever to level.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Hell+Mode+Hamuo",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1626868546i/58600813._SX120_.jpg",
+     "state": "read",
+     "pages": 336,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2021
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1635072306i/59440470._SX120_.jpg",
+     "state": "read",
+     "pages": 370,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2022
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1641883636i/60101771._SX120_.jpg",
+     "state": "next",
+     "url": "https://www.amazon.ca/dp/B09PGMBZ23"
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1651864455i/61044537._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1667136994i/63132437._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1682167045i/125536512._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1698691829i/201065878._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1724192923i/217921617._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1733323195i/222242258._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1746694933i/233330641._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 11,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1756891481i/241136945._SX120_.jpg",
+     "state": "out"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/326402-hell-mode-light-novel"
+  },
+  {
+   "id": "reborn-as-a-demonic-tree",
+   "key": "Reborn as a Demonic Tree",
+   "name": "Reborn as a Demonic Tree",
+   "author": "Xkarnation",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-03-25",
+   "premise": "Ashlock wakes up as a tree in the courtyard of a demonic cultivation sect. Rooted in place, he grows stronger through a daily sign-in system and the cultivators who come to depend on him.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Reborn+as+a+Demonic+Tree+Xkarnation",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1693933813i/192553534._SY180_.jpg",
+     "state": "read",
+     "pages": 618,
+     "read": "2026-02",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1700124652i/201246007._SY180_.jpg",
+     "state": "read",
+     "pages": 690,
+     "read": "2026-02",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1714524367i/208430088._SY180_.jpg",
+     "state": "read",
+     "pages": 722,
+     "read": "2026-03",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719009064i/213387621._SY180_.jpg",
+     "state": "read",
+     "pages": 476,
+     "read": "2026-03",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1734018412i/217904790._SY180_.jpg",
+     "state": "read",
+     "pages": 685,
+     "read": "2026-03",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1746635615i/222441220._SY180_.jpg",
+     "state": "read",
+     "pages": 616,
+     "read": "2026-03",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1753367556i/233214054._SY180_.jpg",
+     "state": "read",
+     "pages": 544,
+     "read": "2026-03",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1758829977i/241785695._SY180_.jpg",
+     "state": "read",
+     "pages": 578,
+     "read": "2026-03",
+     "score": 5,
+     "year": 2026
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1779406652i/248689771._SY180_.jpg",
+     "state": "next",
+     "year": 2026,
+     "released": "2026-09-09",
+     "url": "https://www.amazon.ca/dp/B0GP91KH87"
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1788463401i/258326048._SX120_.jpg",
+     "state": "planned",
+     "due": "2027-04-14"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/380803-reborn-as-a-demonic-tree"
+  },
+  {
+   "id": "1-lifesteal",
+   "key": "1% Lifesteal",
+   "name": "1% Lifesteal",
+   "author": "Robert Blaise",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-03-18",
+   "premise": "In a world that has fallen apart, Freddy starts with one weak skill: one percent lifesteal. He turns it into the thing that keeps him alive and climbing.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=1%25+Lifesteal+Robert+Blaise",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1726173570i/219065671._SY180_.jpg",
+     "state": "read",
+     "pages": 604,
+     "read": "2026-01",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1740993785i/228563541._SY180_.jpg",
+     "state": "read",
+     "pages": 722,
+     "read": "2026-02",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1748629219i/235374732._SY180_.jpg",
+     "state": "read",
+     "pages": 722,
+     "read": "2026-02",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1765876080i/241455809._SY180_.jpg",
+     "state": "read",
+     "pages": 524,
+     "read": "2026-02",
+     "score": 5,
+     "year": 2026
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1793722276i/246617837._SY180_.jpg",
+     "state": "next",
+     "pages": 592,
+     "year": 2026,
+     "released": "2026-11-04",
+     "url": "https://www.amazon.ca/dp/B0GGC9Z6QL"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/414382-1-lifesteal"
+  },
+  {
+   "id": "syl",
+   "key": "Syl",
+   "name": "Syl",
+   "author": "Lunadea",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-03-18",
+   "premise": "Before Gramps died, he left Syl a choice. Taking it sends Syl out into a world of deep forests, rivals and politics, growing stronger book by book.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Syl+Lunadea",
+   "books": [
+    {
+     "n": 1,
+     "title": "Nucleus",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1728740188i/220356289._SY180_.jpg",
+     "state": "read",
+     "pages": 654,
+     "read": "2026-01",
+     "score": 4,
+     "year": 2024
+    },
+    {
+     "n": 2,
+     "title": "Osmosis",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1739106298i/227828226._SY180_.jpg",
+     "state": "next",
+     "year": 2025,
+     "url": "https://www.amazon.ca/dp/B0DWLMGRHQ"
+    },
+    {
+     "n": 3,
+     "title": "Diffusion",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1744903514i/231516825._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 4,
+     "title": "Synthesis",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1763340061i/244054683._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 5,
+     "title": "Catalysis",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1787939213i/257662987._SY180_.jpg",
+     "state": "out"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/416607-syl"
+  },
+  {
+   "id": "the-primal-hunter",
+   "key": "The Primal Hunter",
+   "name": "The Primal Hunter",
+   "author": "Zogarth",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-02-13",
+   "premise": "Jake is an office worker with a talent for archery when the multiverse's System reaches Earth and throws everyone into a brutal tutorial. He finds out he likes the hunt, and that an ancient god has noticed him.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=The+Primal+Hunter+Zogarth",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1642013459i/60111529._SY180_.jpg",
+     "state": "read",
+     "pages": 716,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2022
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1647190693i/60604264._SY180_.jpg",
+     "state": "read",
+     "pages": 740,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2022
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654721235i/61252305._SY180_.jpg",
+     "state": "read",
+     "pages": 668,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2022
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659723364i/61868425._SY180_.jpg",
+     "state": "read",
+     "pages": 806,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2022
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1670138289i/63921744._SY180_.jpg",
+     "state": "read",
+     "pages": 674,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1678910561i/122761762._SY180_.jpg",
+     "state": "read",
+     "pages": 670,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1689907974i/171511557._SY180_.jpg",
+     "state": "read",
+     "pages": 552,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1703954332i/198960763._SY180_.jpg",
+     "state": "read",
+     "pages": 604,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715459081i/213233477._SY180_.jpg",
+     "state": "read",
+     "pages": 598,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1723641290i/212331495._SY180_.jpg",
+     "state": "read",
+     "pages": 638,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 11,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1734718287i/222825532._SY180_.jpg",
+     "state": "read",
+     "pages": 722,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 12,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1742507908i/221637570._SY180_.jpg",
+     "state": "read",
+     "pages": 602,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 13,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1754481623i/230400057._SY180_.jpg",
+     "state": "read",
+     "pages": 606,
+     "read": "2025-02",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 14,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1762777907i/238227569._SY180_.jpg",
+     "state": "read",
+     "pages": 614,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 15,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1770750998i/243668886._SY180_.jpg",
+     "state": "read",
+     "pages": 688,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2026
+    },
+    {
+     "n": 16,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1783452916i/249671540._SY180_.jpg",
+     "state": "next",
+     "year": 2026,
+     "url": "https://www.amazon.ca/dp/B0GSH4PXGM"
+    },
+    {
+     "n": 17,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1784737833i/255780259._SX120_.jpg",
+     "state": "out",
+     "released": "2026-11-18"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/339304-the-primal-hunter"
+  },
+  {
+   "id": "mage-tank",
+   "key": "Mage Tank",
+   "name": "Mage Tank",
+   "author": "Cornman",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-01-18",
+   "premise": "Arlo dies on Earth and wakes in a world of dungeons and loot, where he builds the character nobody recommends: a mage who stands in front and takes the hits. A comedy LitRPG.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Mage+Tank+Cornman",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1726172112i/219062651._SY75_.jpg",
+     "state": "read",
+     "pages": 736,
+     "read": "2026-01",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1739986646i/228163709._SY180_.jpg",
+     "state": "next",
+     "year": 2025,
+     "url": "https://www.amazon.ca/dp/B0DF5WM6PC"
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752005063i/235605169._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1761598390i/241457661._SY180_.jpg",
+     "state": "out",
+     "year": 2026
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1786914796i/246549736._SY180_.jpg",
+     "state": "out",
+     "year": 2026,
+     "released": "2026-07-22"
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1784154566i/255487751._SX120_.jpg",
+     "state": "planned",
+     "due": "2027-03-17"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/415613-mage-tank"
+  },
+  {
+   "id": "returner-s-defiance",
+   "key": "Returner's Defiance",
+   "name": "Returner's Defiance",
+   "author": "Bruce Sentar",
+   "format": "Novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2024-06-06",
+   "premise": "Humanity has been at war with demons for centuries. Bran's part in it starts at his clan's initiation and climbs through royal trials toward threats that could end everything.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Returner%27s+Defiance+Bruce+Sentar",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715200279i/213076829._SY180_.jpg",
+     "state": "read",
+     "pages": 423,
+     "read": "2024-06",
+     "score": 4,
+     "year": 2024
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1725818982i/218623204._SY180_.jpg",
+     "state": "next",
+     "year": 2024,
+     "url": "https://www.amazon.ca/dp/B0DGFCMX9W"
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1739035124i/227805792._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1749418965i/236004527._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1762641816i/243732978._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1775664342i/250801842._SY180_.jpg",
+     "state": "out"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/398183-returner-s-defiance"
+  },
+  {
+   "id": "infinite-mana-in-the-apocalypse",
+   "key": "Infinite Mana in the Apocalypse",
+   "name": "Infinite Mana in the Apocalypse",
+   "author": "Adui",
+   "format": "Web novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-06-29",
+   "premise": "Noah Osmont gets a second run at the apocalypse, this time with a skill that gives him limitless mana. He sets out to become strong enough to change how it ends.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Infinite+Mana+in+the+Apocalypse+Adui",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1685492612i/168384671._SY75_.jpg",
+     "state": "read",
+     "pages": 166,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1689975188i/193800205._SY75_.jpg",
+     "state": "read",
+     "pages": 208,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1690689818i/195206788._SY75_.jpg",
+     "state": "read",
+     "pages": 164,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1690823590i/195459452._SY75_.jpg",
+     "state": "read",
+     "pages": 179,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1690899227i/195492934._SY75_.jpg",
+     "state": "read",
+     "pages": 177,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1692350814i/195914608._SY75_.jpg",
+     "state": "read",
+     "pages": 182,
+     "read": "2026-06",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1691782345i/196322435._SY75_.jpg",
+     "state": "read",
+     "pages": 191,
+     "read": "2026-06",
+     "score": 4,
+     "year": 2023
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1692074433i/196762908._SY75_.jpg",
+     "state": "next",
+     "url": "https://www.amazon.ca/s?i=digital-text&k=Infinite+Mana+in+the+Apocalypse+8+Adui"
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1693866260i/198539086._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1698323576i/200751181._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 11,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719719943i/200251987._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 12,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719728870i/200742475._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 13,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1699804829i/202035270._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 14,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1700133942i/202245654._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 15,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1701176906i/202798203._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 16,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1704717634i/205032689._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 17,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1706645994i/206288616._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 18,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1718901024i/209153783._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 19,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1709615688i/209502704._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 20,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1712482115i/210995096._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 21,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752638000i/238875633._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 22,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1718281279i/214616635._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 23,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1720452814i/216229373._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 24,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1723121321i/217295620._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 25,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1740730195i/228547781._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 26,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1742456840i/230081409._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 27,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1744355469i/231273586._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 28,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1745836868i/232242217._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 29,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1749025670i/235709752._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 30,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1749555209i/236083920._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 31,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752205676i/238512905._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 32,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781821121i/254237506._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 33,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781852437i/254254330._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 34,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781839551i/254248433._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 35,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781846747i/254252017._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 36,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781887175i/254284421._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 37,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781825857i/254240054._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 38,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1768395310i/246569483._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 39,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781850931i/254253591._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 40,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781876346i/254270842._SY75_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 41,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1781841949i/254249601._SY75_.jpg",
+     "state": "out"
+    }
+   ]
+  },
+  {
+   "id": "raising-my-trash-ability",
+   "key": "Raising My Trash Ability into a Broken SSS+ Rank Skill",
+   "name": "Raising My Trash Ability into a Broken SSS+ Rank Skill",
+   "author": "Jin moon",
+   "format": "Web novel",
+   "label": "Book",
+   "status": "ready",
+   "activity": "2026-02-10",
+   "premise": "A hunter stuck with an ability everyone calls trash keeps training it anyway, until it turns into the most broken skill around.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Raising+My+Trash+Ability+into+a+Broken+SSS%2B+Rank+Skill+Jin+moon",
+   "books": [
+    {
+     "n": 1,
+     "state": "read",
+     "pages": 228,
+     "read": "2025-12",
+     "score": 4,
+     "year": 2025
+    },
+    {
+     "n": 2,
+     "state": "read",
+     "pages": 210,
+     "read": "2025-12",
+     "score": 4,
+     "year": 2025
+    },
+    {
+     "n": 3,
+     "state": "read",
+     "pages": 202,
+     "read": "2025-12",
+     "score": 4,
+     "year": 2025
+    },
+    {
+     "n": 4,
+     "state": "read",
+     "pages": 211,
+     "read": "2025-12",
+     "score": 4,
+     "year": 2025
+    },
+    {
+     "n": 5,
+     "state": "read",
+     "pages": 198,
+     "read": "2025-12",
+     "score": 4,
+     "year": 2025
+    },
+    {
+     "n": 6,
+     "state": "next",
+     "url": "https://www.amazon.ca/s?i=digital-text&k=Raising+My+Trash+Ability+into+a+Broken+SSS%2B+Rank+Skill+6+Jin+moon"
+    }
+   ]
+  },
+  {
+   "id": "reborn-as-a-space-mercenary",
+   "key": "Reborn as a Space Mercenary (light novel)",
+   "name": "Reborn as a Space Mercenary",
+   "author": "Ryuto",
+   "format": "Light novel",
+   "label": "Vol.",
+   "status": "reading",
+   "activity": "2026-10-31",
+   "premise": "Hiro wakes up inside the space game he used to play, in command of his top-tier ship. He takes mercenary jobs across the galaxy to pay for one modest dream: a house of his own.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Reborn+as+a+Space+Mercenary+Ryuto",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1618461072i/57743580._SX120_.jpg",
+     "state": "reading",
+     "pages": 217,
+     "year": 2021,
+     "url": "https://www.amazon.ca/dp/B0925SZNVJ"
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1635272624i/59457040._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1638664985i/59755253._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1647401042i/60627156._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1662708189i/62340247._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1680783028i/124066544._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1691764883i/196278251._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1709208849i/205548317._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715224894i/213086300._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1723767380i/217511712._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 11,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1733278894i/222216465._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 12,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1743617928i/230894017._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 13,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1750782791i/237120866._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 14,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1761085000i/243019200._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 15,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1772475110i/249194983._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 16,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1783010105i/254877799._SX120_.jpg",
+     "state": "out"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/322091-reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship"
+  },
+  {
+   "id": "welcome-to-the-multiverse",
+   "key": "Welcome to the Multiverse",
+   "name": "Welcome to the Multiverse",
+   "author": "Sean Oswald",
+   "format": "Novel",
+   "label": "Book",
+   "status": "reading",
+   "activity": "2026-10-04",
+   "premise": "Earth gets a countdown to its induction into the multiverse, and then the apocalypse arrives. The series follows the fight to survive it and to lead what comes after.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Welcome+to+the+Multiverse+Sean+Oswald",
+   "books": [
+    {
+     "n": 1,
+     "title": "Induction",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1697185008i/199625904._SX120_.jpg",
+     "state": "read",
+     "pages": 517,
+     "read": "2026-09",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 2,
+     "title": "Countdown",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1708490329i/208932372._SX120_.jpg",
+     "state": "read",
+     "pages": 601,
+     "read": "2026-09",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 3,
+     "title": "Collapse",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1708575166i/208997666._SX120_.jpg",
+     "state": "read",
+     "pages": 590,
+     "read": "2026-09",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 4,
+     "title": "Resistance",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1714926243i/212903188._SX120_.jpg",
+     "state": "read",
+     "pages": 648,
+     "read": "2026-09",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 5,
+     "title": "Contention",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1722781243i/217168494._SY180_.jpg",
+     "state": "read",
+     "pages": 716,
+     "read": "2026-09",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 6,
+     "title": "Control",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1757930096i/221165912._SY180_.jpg",
+     "state": "read",
+     "pages": 685,
+     "read": "2026-10",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 7,
+     "title": "Invasion",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738511501i/225673818._SX120_.jpg",
+     "state": "reading",
+     "pages": 764,
+     "year": 2025,
+     "url": "https://www.amazon.ca/dp/B0DVRJ2B8P"
+    },
+    {
+     "n": 8,
+     "title": "Dispute",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1746391830i/232863013._SX120_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 9,
+     "title": "Divergence",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1754144534i/239633794._SY180_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 10,
+     "title": "Exploration",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1762117572i/243483834._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 11,
+     "title": "Unchained",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1769963015i/247447878._SY180_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 12,
+     "title": "Unique",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777844018i/251780346._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 13,
+     "title": "Unity",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1785680614i/256267975._SY180_.jpg",
+     "state": "out",
+     "released": "2026-11-02"
+    },
+    {
+     "n": 14,
+     "state": "planned",
+     "title": "Ascension",
+     "due": "2027-02-01"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/383585-welcome-to-the-multiverse"
+  },
+  {
+   "id": "the-gamer-system",
+   "key": "The Gamer System (Reborn As A Cursed Soul)",
+   "name": "The Gamer System",
+   "author": "Marketa.LP Casey",
+   "format": "Novel",
+   "label": "",
+   "status": "reading",
+   "activity": "2026-09-27",
+   "premise": "Reborn into another world as a cursed soul, the hero has one advantage: a gamer's System. A spicy isekai LitRPG.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=The+Gamer+System+Marketa.LP+Casey",
+   "books": [
+    {
+     "n": 1,
+     "title": "Reborn As A Cursed Soul",
+     "state": "reading",
+     "pages": 470,
+     "year": 2026,
+     "url": "https://www.amazon.ca/s?i=digital-text&k=The+Gamer+System+Marketa.LP+Casey"
+    }
+   ]
+  },
+  {
+   "id": "herald-of-shalia",
+   "key": "Herald of Shalia",
+   "name": "Herald of Shalia",
+   "author": "Tamryn Tamer",
+   "format": "Novel",
+   "label": "Book",
+   "status": "reading",
+   "activity": "2026-09-09",
+   "premise": "Frost is pulled into another world as the herald of a nearly forgotten goddess. He ends up building a home for the demihumans the kingdoms have cast out.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Herald+of+Shalia+Tamryn+Tamer",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1563990076l/50233141._SX120_SY180_.jpg",
+     "state": "reading",
+     "pages": 456,
+     "year": 2019,
+     "url": "https://www.amazon.ca/dp/B07VLB1174"
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1568784354l/50766616._SX120_SY180_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1574798758i/48987076._SY180_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586396302i/53067438._SY180_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1605668475i/55924426._SY180_.jpg",
+     "state": "out"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/270694-herald-of-shalia"
+  },
+  {
+   "id": "reincarnated-as-a-sword",
+   "key": "Reincarnated as a Sword (light novel)",
+   "name": "Reincarnated as a Sword",
+   "author": "Yuu Tanaka",
+   "format": "Light novel",
+   "label": "Vol.",
+   "status": "reading",
+   "activity": "2026-06-14",
+   "premise": "A man reborn as a sentient magic sword meets Fran, a young cat-girl determined to evolve. He becomes her weapon, her teacher and her guardian.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Reincarnated+as+a+Sword+Yuu+Tanaka",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1550602731i/44066316._SX120_.jpg",
+     "state": "read",
+     "pages": 243,
+     "read": "2026-06",
+     "score": 4,
+     "year": 2019
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1555861386i/45188411._SX120_.jpg",
+     "state": "reading",
+     "pages": 285,
+     "year": 2019,
+     "url": "https://www.amazon.ca/dp/B07QKVW6WG"
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1773887547i/51078124._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1572755661i/48670541._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1574345359i/48908094._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1590675424i/53566711._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1595199121i/54597156._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1616483803i/57503090._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1629604509i/58826354._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1640615439i/59950323._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 11,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1665375810i/62927918._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 12,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1676659579i/122752872._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 13,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1697084270i/199469081._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 14,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1701828585i/203302414._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 15,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1725708585i/218466271._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 16,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1742507825i/230109395._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 17,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1749662550i/236164652._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 18,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1764792739i/244751030._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 19,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1778859225i/252258008._SX120_.jpg",
+     "state": "out"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/294677-reincarnated-as-a-sword-light-novel"
+  },
+  {
+   "id": "reincarnated-as-a-dragon-hatchling",
+   "key": "Reincarnated as a Dragon Hatchling (light novel)",
+   "name": "Reincarnated as a Dragon Hatchling",
+   "author": "Necoco",
+   "format": "Light novel",
+   "label": "Vol.",
+   "status": "reading",
+   "activity": "2026-05-31",
+   "premise": "Reborn inside a monster egg, the hero hatches as a baby dragon. He tries to evolve into something stronger without becoming the calamity the world expects.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Reincarnated+as+a+Dragon+Hatchling+Necoco",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1622947422i/58269339._SX120_.jpg",
+     "state": "read",
+     "pages": 238,
+     "read": "2026-05",
+     "score": 5,
+     "year": 2021
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1633220112i/59133249._SX120_.jpg",
+     "state": "read",
+     "pages": 251,
+     "read": "2026-05",
+     "score": 5,
+     "year": 2021
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1649919710i/60810292._SX120_.jpg",
+     "state": "reading",
+     "pages": 307,
+     "year": 2022,
+     "url": "https://www.amazon.ca/dp/B09TZL7W1X"
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1653623814i/61173870._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1697060675i/199431811._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1708403923i/205548452._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719035601i/214637735._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1725616123i/218547375._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1733260526i/222210510._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1742507887i/230109429._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 11,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1747167716i/233976822._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 12,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1755206633i/240144871._SX120_.jpg",
+     "state": "out"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/321001-reincarnated-as-a-dragon-hatchling-novel"
+  },
+  {
+   "id": "he-who-fights-with-monsters",
+   "key": "He Who Fights with Monsters",
+   "name": "He Who Fights with Monsters",
+   "author": "Shirtaloon",
+   "format": "Novel",
+   "label": "Book",
+   "status": "reading",
+   "activity": "2026-05-11",
+   "premise": "Jason Asano, an Australian with a smart mouth, lands in a world of magic and monsters with a set of powers that look decidedly evil. He decides to be a hero with them anyway.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=He+Who+Fights+with+Monsters+Shirtaloon",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1614114118i/57189884._SX120_.jpg",
+     "state": "read",
+     "pages": 680,
+     "read": "2026-05",
+     "score": 5,
+     "year": 2021
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1616122903i/57456018._SX120_.jpg",
+     "state": "reading",
+     "pages": 564,
+     "year": 2021,
+     "url": "https://www.amazon.ca/dp/B08XVT2FKW"
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1621351547i/58088499._SX120_.jpg",
+     "state": "out",
+     "year": 2021
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1629551546i/58821848._SX120_.jpg",
+     "state": "out",
+     "year": 2021
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1640136452i/59906678._SX120_.jpg",
+     "state": "out",
+     "year": 2022
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1648731697i/60725860._SX120_.jpg",
+     "state": "out",
+     "year": 2022
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1656715546i/61379442._SX120_.jpg",
+     "state": "out",
+     "year": 2022
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1662603369i/62331485._SX120_.jpg",
+     "state": "out",
+     "year": 2022
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1671161623i/68046804._SX120_.jpg",
+     "state": "out",
+     "year": 2023
+    },
+    {
+     "n": 10,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1701641280i/131499749._SX120_.jpg",
+     "state": "out",
+     "year": 2023
+    },
+    {
+     "n": 11,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1712851422i/211179973._SX120_.jpg",
+     "state": "out",
+     "year": 2024
+    },
+    {
+     "n": 12,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1740156144i/228243501._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 13,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1790512085i/253489428._SY180_.jpg",
+     "state": "out",
+     "year": 2026
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/319859-he-who-fights-with-monsters"
+  },
+  {
+   "id": "dungeon-diving",
+   "key": "Dungeon Diving",
+   "name": "Dungeon Diving",
+   "author": "Bruce Sentar",
+   "format": "Novel",
+   "label": "Book",
+   "status": "reading",
+   "activity": "2026-03-01",
+   "premise": "Ken enrolls at a college built on top of a giant dungeon. Classes mean combat classes, and the homework is going deeper with his party.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Dungeon+Diving+Bruce+Sentar",
+   "books": [
+    {
+     "n": 1,
+     "title": "Dungeon Diving 101",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673201284i/75655019._SX120_.jpg",
+     "state": "read",
+     "pages": 400,
+     "read": "2026-03",
+     "score": 5,
+     "year": 2023
+    },
+    {
+     "n": 2,
+     "title": "Dungeon Diving 102",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1680996584i/126828662._SX120_.jpg",
+     "state": "reading",
+     "pages": 291,
+     "year": 2023,
+     "url": "https://www.amazon.ca/dp/B0C1WDK8GD"
+    },
+    {
+     "n": 3,
+     "title": "Dungeon Diving 103",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1691521469i/195933853._SX120_.jpg",
+     "state": "out",
+     "year": 2023
+    },
+    {
+     "n": 4,
+     "title": "Dungeon Diving 104",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1699474704i/201857408._SX120_.jpg",
+     "state": "out",
+     "year": 2023
+    },
+    {
+     "n": 5,
+     "title": "Dungeon Diving 201",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1709924279i/209642570._SX120_.jpg",
+     "state": "out",
+     "year": 2024
+    },
+    {
+     "n": 6,
+     "title": "Dungeon Diving 202",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1720463662i/216235135._SX120_.jpg",
+     "state": "out",
+     "year": 2024
+    },
+    {
+     "n": 7,
+     "title": "Dungeon Diving 203",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1731097205i/221358267._SX120_.jpg",
+     "state": "out",
+     "year": 2024
+    },
+    {
+     "n": 8,
+     "title": "Dungeon Diving 204",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1741470891i/228924964._SX120_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 9,
+     "title": "Dungeon Diving 301",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1754679614i/239916610._SX120_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 10,
+     "title": "Dungeon Diving 302",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1765398869i/245058106._SX120_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 11,
+     "title": "Dungeon Diving 303",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1778283263i/252000236._SX120_.jpg",
+     "state": "out",
+     "year": 2026
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/364543-dungeon-diving"
+  },
+  {
+   "id": "magic-eater",
+   "key": "Magic Eater",
+   "name": "Magic Eater",
+   "author": "Sean Oswald",
+   "format": "Novel",
+   "label": "Book",
+   "status": "reading",
+   "activity": "2026-03-01",
+   "premise": "Tad was found as a child, the only survivor, and he is keeping a secret. His strange relationship with magic pulls him into the affairs of much larger powers.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Magic+Eater+Sean+Oswald",
+   "books": [
+    {
+     "n": 1,
+     "title": "Manipulation",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1743100436i/230467987._SY180_.jpg",
+     "state": "reading",
+     "pages": 552,
+     "year": 2025,
+     "url": "https://www.amazon.ca/dp/B0F2NGH57Z"
+    },
+    {
+     "n": 2,
+     "title": "Growth",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752993854i/231359799._SX120_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 3,
+     "title": "Settle",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1760276738i/239113229._SY180_.jpg",
+     "state": "out",
+     "year": 2025
+    },
+    {
+     "n": 4,
+     "title": "Courts",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1760298846i/242674001._SX120_.jpg",
+     "state": "out",
+     "year": 2026
+    },
+    {
+     "n": 5,
+     "title": "Creation",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1767203627i/245963045._SX120_.jpg",
+     "state": "out",
+     "year": 2026,
+     "released": "2026-04-06"
+    },
+    {
+     "n": 6,
+     "title": "Defiance",
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1775435998i/250684700._SY180_.jpg",
+     "state": "planned",
+     "due": "2026-12-21"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/415948-magic-eater"
+  },
+  {
+   "id": "hell-difficulty-tutorial",
+   "key": "Hell Difficulty Tutorial",
+   "name": "Hell Difficulty Tutorial",
+   "author": "Cerim",
+   "format": "Novel",
+   "label": "Book",
+   "status": "reading",
+   "activity": "2026-02-13",
+   "premise": "When the System's tutorial starts, Nathaniel picks the hardest difficulty on purpose. Hell is exactly as bad as promised, and he intends to come out of it stronger than anyone.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Hell+Difficulty+Tutorial+Cerim",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715688371i/205056794._SX120_.jpg",
+     "state": "read",
+     "pages": 618,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1718989944i/212600932._SX120_.jpg",
+     "state": "read",
+     "pages": 730,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1723645018i/217466249._SX120_.jpg",
+     "state": "read",
+     "pages": 724,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2024
+    },
+    {
+     "n": 4,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1732737642i/221759686._SX120_.jpg",
+     "state": "read",
+     "pages": 722,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 5,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1740999020i/228562458._SX120_.jpg",
+     "state": "read",
+     "pages": 678,
+     "read": "2025-12",
+     "score": 5,
+     "year": 2025
+    },
+    {
+     "n": 6,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752658024i/236871433._SX120_.jpg",
+     "state": "reading",
+     "pages": 628,
+     "year": 2025,
+     "url": "https://www.amazon.ca/dp/B0FDR8G1XY"
+    },
+    {
+     "n": 7,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1771756604i/243668803._SX120_.jpg",
+     "state": "out",
+     "pages": 625,
+     "year": 2026
+    },
+    {
+     "n": 8,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1795173083i/250705646._SX120_.jpg",
+     "state": "out"
+    },
+    {
+     "n": 9,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1795172991i/256323791._SX120_.jpg",
+     "state": "out",
+     "released": "2026-11-25"
+    }
+   ],
+   "goodreads": "https://www.goodreads.com/series/394438-hell-difficulty-tutorial"
+  },
+  {
+   "id": "coven-king",
+   "key": "Coven King",
+   "name": "Coven King",
+   "author": "Edgar Riggs",
+   "format": "Novel",
+   "label": "Book",
+   "status": "reading",
+   "activity": "2024-09-03",
+   "premise": "An urban fantasy about a man who finds himself at the center of a coven of witches, and of the enemies that come with it.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=Coven+King+Edgar+Riggs",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1713990642i/212098608._SY75_.jpg",
+     "state": "reading",
+     "pages": 649,
+     "year": 2024,
+     "url": "https://www.amazon.ca/dp/B0D2MT3MV7"
+    },
+    {
+     "n": 2,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1717257914i/214121657._SY75_.jpg",
+     "state": "out",
+     "year": 2024
+    },
+    {
+     "n": 3,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719953146i/215955946._SY75_.jpg",
+     "state": "out",
+     "year": 2024
+    },
+    {
+     "n": 4,
+     "state": "out"
+    },
+    {
+     "n": 5,
+     "state": "out"
+    },
+    {
+     "n": 6,
+     "state": "out"
+    }
+   ]
+  },
+  {
+   "id": "alteration",
+   "key": "ALTERATION (French Edition)",
+   "name": "ALTERATION",
+   "author": "Thierry Fenot",
+   "format": "Novel",
+   "label": "",
+   "status": "reading",
+   "activity": "2023-03-14",
+   "premise": "A standalone novel in French by Thierry Fenot.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=ALTERATION+Thierry+Fenot",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1532397646i/40933162._SY75_.jpg",
+     "state": "reading",
+     "pages": 197,
+     "year": 2018,
+     "url": "https://www.amazon.ca/dp/B07FQX9PTQ"
+    }
+   ]
+  },
+  {
+   "id": "the-druid-of-seoul-station",
+   "key": "The Druid of Seoul Station",
+   "name": "The Druid of Seoul Station",
+   "author": "Livebear",
+   "format": "Web novel",
+   "label": "",
+   "status": "not-started",
+   "activity": "2022-08-06",
+   "premise": "A man returns to Seoul after a thousand years surviving on another planet as a druid, and finds his own world overrun by monsters.",
+   "kindle": "https://www.amazon.ca/s?i=digital-text&k=The+Druid+of+Seoul+Station+Livebear",
+   "books": [
+    {
+     "n": 1,
+     "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1636553399i/59585890._SX50_.jpg",
+     "state": "next",
+     "url": "https://www.amazon.ca/s?i=digital-text&k=The+Druid+of+Seoul+Station+Livebear"
+    }
+   ]
+  }
+ ]
+}

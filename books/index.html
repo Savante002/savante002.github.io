@@ -4,129 +4,224 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e33">
 <title>Bookshelf</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/dotgothic16-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: "DotGothic16"; src: url("fonts/dotgothic16-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "M PLUS Rounded 1c"; src: url("fonts/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "M PLUS Rounded 1c"; src: url("fonts/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "M PLUS Rounded 1c"; src: url("fonts/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
 :root {
-  --bg: #14110f;
-  --panel: #1f1a16;
-  --ink: #f3ece2;
-  --muted: #a99d8d;
-  --line: #2f2822;
-  --accent: #e0a458;
-  --accent-ink: #1a1206;
-  --new: #7fc8a9;
-  --new-ink: #06231a;
-  --shadow: 0 8px 20px rgba(0, 0, 0, .5);
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f6f1e9;
-    --panel: #fffaf2;
-    --ink: #231d16;
-    --muted: #7a6d5d;
-    --line: #e2d6c4;
-    --accent: #a8641a;
-    --accent-ink: #fff8ec;
-    --new: #1f7a56;
-    --new-ink: #f0fff8;
-    --shadow: 0 8px 18px rgba(60, 40, 10, .2);
-  }
+  --void: #0a0e33;      /* the night behind the windows */
+  --deep: #060822;
+  --win-a: #2b40c2;     /* window blue, top */
+  --win-b: #151e78;     /* window blue, bottom */
+  --frame: #eef1ff;     /* window frame */
+  --ink: #f6f7ff;
+  --dim: #b7c0f3;
+  --gold: #ffd04d;      /* XP, level, what's next */
+  --mana: #7de2ff;      /* progress, links */
+  --dot: "DotGothic16", "M PLUS Rounded 1c", monospace;
+  --body: "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; color: var(--ink); background-color: var(--void);
+  background-image: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  font: 400 15px/1.5 var(--body);
 }
-.wrap { max-width: 980px; margin: 0 auto; padding: 22px 14px 56px; }
-h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
-header h1 { font-size: 32px; line-height: 1.1; margin: 4px 0 6px; letter-spacing: .2px; }
-header p { margin: 0; color: var(--muted); font-size: 13px; }
-nav {
-  position: sticky; top: 0; z-index: 5;
-  display: flex; gap: 8px; flex-wrap: wrap;
-  margin: 14px -14px 0; padding: 10px 14px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+a { color: inherit; }
+img { display: block; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 26px 14px 60px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+/* Windows: the framed boxes a game uses for status and menus */
+.win {
+  position: relative; margin-top: 30px; padding: 22px 14px 16px;
+  background: linear-gradient(180deg, var(--win-a), var(--win-b));
+  border: 2px solid var(--frame); border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--deep), inset 0 0 0 1px rgba(255, 255, 255, .14);
 }
-nav a {
-  color: var(--ink); text-decoration: none;
-  font-size: 13px; font-weight: 600;
-  padding: 7px 12px; border-radius: 999px;
-  background: var(--panel); border: 1px solid var(--line);
+.win-title {
+  position: absolute; top: -15px; left: 12px; margin: 0; padding: 1px 10px 2px;
+  font: 400 16px/1.4 var(--dot); color: var(--ink);
+  background: var(--deep); border: 2px solid var(--frame); border-radius: 6px;
 }
-nav a span { color: var(--accent); margin-left: 4px; }
-section { margin-top: 26px; scroll-margin-top: 62px; }
-h2 { font-size: 21px; line-height: 1.2; margin: 0 0 3px; }
-.hint { color: var(--muted); font-size: 12.5px; margin: 0 0 14px; }
+.num { font-family: var(--dot); font-weight: 400; letter-spacing: .5px; }
+.pt { margin-right: -.3em; }
+
+/* Status window */
+.status { margin-top: 16px; transform-origin: 50% 0; }
+.status.opening { animation: open .42s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes open { from { transform: scaleY(.04); opacity: .3; } to { transform: none; opacity: 1; } }
+.lv { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 6px; }
+.lv .num { font-size: 48px; line-height: 1; color: var(--gold); text-shadow: 3px 3px 0 var(--deep); }
+.lv .lv-word { font: 400 24px/1 var(--dot); }
+.lv .lv-note { margin-left: auto; text-align: right; color: var(--dim); font-size: 12.5px; line-height: 1.35; }
+.xp { height: 18px; border: 2px solid var(--frame); border-radius: 4px; background: var(--deep); overflow: hidden; }
+.xp i {
+  display: block; height: 100%; width: 0;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 6px, #d9a622 6px 8px);
+  transition: width 1s cubic-bezier(.2, .8, .2, 1) .35s;
+}
+.xp-line { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0 0; font-size: 12.5px; color: var(--dim); }
+.xp-line b { color: var(--ink); font-weight: 500; }
+.attrs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 16px 0 0; padding-top: 14px; border-top: 2px dotted rgba(255, 255, 255, .35); }
+.attrs div { min-width: 0; }
+.attrs dt { color: var(--dim); font-size: 12.5px; }
+.attrs dd { margin: 0; font: 400 24px/1.2 var(--dot); }
+.attrs dd small { font: 500 12px/1 var(--body); color: var(--dim); margin-left: 5px; }
+
+/* Command menu */
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; padding: 12px 10px; margin-top: 14px; }
+.menu a {
+  display: flex; align-items: baseline; gap: 8px; padding: 8px 6px 8px 22px; position: relative;
+  text-decoration: none; font: 400 16px/1.3 var(--dot); border-radius: 6px;
+}
+.menu a::before { content: ""; position: absolute; left: 6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 9px solid transparent; }
+.menu a:hover::before, .menu a:focus-visible::before { border-left-color: var(--gold); }
+.menu a:active { background: rgba(255, 255, 255, .12); }
+.menu a span { margin-left: auto; color: var(--gold); }
+
+/* Shelves */
+.shelf { margin-top: 34px; scroll-margin-top: 12px; }
+.shelf-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 2px; }
+.shelf-head h2 { margin: 0; font: 400 24px/1.25 var(--dot); }
+.shelf-head span { margin-left: auto; color: var(--gold); font: 400 16px/1 var(--dot); }
+.hint { margin: 0 0 14px; color: var(--dim); font-size: 13px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
 @media (min-width: 560px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; } }
-@media (min-width: 820px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.book { display: block; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.tile { display: block; text-decoration: none; min-width: 0; -webkit-tap-highlight-color: transparent; }
 .cover {
-  position: relative; aspect-ratio: 2 / 3;
-  border-radius: 6px; overflow: hidden;
-  background: var(--panel); border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  transition: transform .12s ease;
+  position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 5px;
+  background: linear-gradient(160deg, #24349f, #121a63);
+  border: 2px solid rgba(238, 241, 255, .28); box-shadow: 0 0 0 2px var(--deep);
+  transition: transform .1s ease, border-color .1s ease;
 }
-.book:active .cover { transform: scale(.96); }
-.book:focus-visible .cover { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ph {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  padding: 10px; text-align: center;
-  font: 600 12.5px/1.25 "Iowan Old Style", Palatino, Georgia, serif;
-  color: var(--ink);
-  background: linear-gradient(160deg, rgba(224, 164, 88, .28), rgba(224, 164, 88, .04) 60%), var(--panel);
-  overflow: hidden; overflow-wrap: anywhere;
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+a.tile:hover .cover, a.tile:focus-visible .cover, a.mini:hover .cover, a.mini:focus-visible .cover { border-color: var(--gold); }
+a.tile:active .cover, a.mini:active .cover { transform: scale(.96); }
+.ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font: 400 14px/1.3 var(--dot); color: var(--dim); overflow: hidden; overflow-wrap: anywhere; }
+.badge, .tag { position: absolute; left: 5px; padding: 3px 7px 4px; border-radius: 999px; font: 800 10.5px/1 var(--body); letter-spacing: .2px; }
+.badge { top: 5px; background: var(--gold); color: #2a1c00; }
+.tag { bottom: 5px; background: var(--deep); color: var(--ink); border: 1px solid rgba(238, 241, 255, .5); }
+.tile-name { margin: 8px 0 0; font-weight: 800; font-size: 12.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile-sub { margin: 2px 0 0; color: var(--dim); font-size: 11.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Library rows */
+.rows { list-style: none; margin: 0; padding: 0; }
+.row a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 6px; text-decoration: none; border-bottom: 2px dotted rgba(255, 255, 255, .18); border-radius: 6px; }
+.row a:hover, .row a:focus-visible { background: rgba(255, 255, 255, .06); }
+.row .cover { border-width: 1px; border-radius: 3px; }
+.row-name { margin: 0; font-weight: 800; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-meta { display: flex; justify-content: space-between; gap: 10px; margin: 1px 0 6px; color: var(--dim); font-size: 12px; }
+.row-meta span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-meta span:last-child { flex: none; color: var(--ink); }
+
+/* Progress made of one segment per book */
+.segs { display: flex; gap: 2px; height: 8px; }
+.segs i { flex: 1 1 0; min-width: 1px; border-radius: 1px; background: rgba(255, 255, 255, .2); }
+.segs i.read { background: var(--mana); }
+.segs i.reading, .segs i.next { background: var(--gold); }
+.segs i.planned { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
+
+/* Stats */
+.stat-grid { display: grid; gap: 0 16px; }
+@media (min-width: 620px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
+.switch { position: absolute; top: -15px; right: 12px; display: flex; background: var(--deep); border: 2px solid var(--frame); border-radius: 6px; overflow: hidden; }
+.switch button { padding: 1px 10px 2px; font: 400 16px/1.4 var(--dot); color: var(--dim); background: none; border: 0; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--frame); color: var(--deep); }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 150px; margin-top: 6px; }
+.bars div { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bars b { font: 400 12px/1.2 var(--dot); margin-bottom: 3px; white-space: nowrap; }
+.bars i { display: block; width: 100%; min-height: 2px; border-radius: 2px 2px 0 0; background: var(--mana); }
+.bars i.zero { background: rgba(255, 255, 255, .22); }
+.bar-labels { display: flex; gap: 4px; margin-top: 5px; }
+.bar-labels span { flex: 1 1 0; min-width: 0; text-align: center; font-size: 10.5px; line-height: 1.15; color: var(--dim); }
+.note { margin: 10px 0 0; color: var(--dim); font-size: 12.5px; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 2.4em; gap: 10px; align-items: center; padding: 5px 0; font-size: 13.5px; }
+.lines li > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lines .track { height: 10px; background: rgba(6, 8, 34, .55); border-radius: 2px; overflow: hidden; }
+.lines .track i { display: block; height: 100%; background: var(--mana); border-radius: 2px; }
+.lines .num { font-size: 16px; text-align: right; }
+.feats { margin: 0; }
+.feats div { padding: 7px 0; border-bottom: 2px dotted rgba(255, 255, 255, .18); }
+.feats div:last-child { border-bottom: 0; }
+.feats dt { color: var(--dim); font-size: 12.5px; }
+.feats dd { margin: 0; font-weight: 500; }
+.feats dd .num { font-size: 16px; color: var(--gold); }
+
+/* A series and its books */
+.back { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 7px; font: 400 16px/1.3 var(--dot); color: var(--ink); background: var(--deep); border: 2px solid var(--frame); border-radius: 6px; cursor: pointer; text-decoration: none; }
+.entry-top { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 560px) { .entry-top { grid-template-columns: 150px minmax(0, 1fr); } }
+.entry-top h1 { margin: 0 0 2px; font: 400 24px/1.2 var(--dot); overflow-wrap: anywhere; }
+.entry-top h1:focus { outline: none; }
+.entry-by { margin: 0 0 10px; color: var(--dim); font-size: 13px; }
+.entry-book { margin: 0; font-weight: 800; }
+.entry-state { margin: 2px 0 0; color: var(--dim); font-size: 13px; }
+.premise { margin: 14px 0 0; max-width: 62ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.btn { display: inline-block; padding: 9px 14px 10px; border-radius: 6px; font: 400 16px/1.2 var(--dot); text-decoration: none; text-align: center; border: 2px solid var(--frame); color: var(--ink); background: var(--deep); }
+.btn.go { background: var(--gold); border-color: var(--gold); color: #2a1c00; box-shadow: 0 0 0 2px var(--deep); }
+.btn:active { transform: translateY(1px); }
+.progress { margin: 18px 0 0; padding-top: 14px; border-top: 2px dotted rgba(255, 255, 255, .35); }
+.progress p { margin: 0 0 8px; font-size: 13.5px; }
+.progress .segs { height: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 9px 0 0; padding: 0; list-style: none; color: var(--dim); font-size: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 1px; vertical-align: -1px; background: rgba(255, 255, 255, .2); }
+.legend .read i { background: var(--mana); }
+.legend .next i { background: var(--gold); }
+.legend .planned i { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+.books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 560px) { .books { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.mini { display: block; text-decoration: none; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.mini .cover { border-width: 1px; }
+.mini.read .cover img { opacity: .55; }
+.mini.planned .cover { border-style: dashed; background: none; box-shadow: none; }
+.mini.now .cover { border-color: var(--gold); border-width: 2px; }
+.mark { position: absolute; right: 4px; bottom: 4px; padding: 2px 6px 3px; border-radius: 999px; font: 800 10px/1 var(--body); background: var(--deep); color: var(--ink); border: 1px solid rgba(238, 241, 255, .5); }
+.mark.now { background: var(--gold); color: #2a1c00; border-color: var(--gold); }
+.mini-n { margin: 5px 0 0; font: 400 16px/1.1 var(--dot); }
+.mini-t { margin: 1px 0 0; color: var(--dim); font-size: 11px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.msg { color: var(--dim); padding: 30px 0; }
+footer { margin-top: 44px; color: var(--dim); font-size: 12px; max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) {
+  .status.opening { animation: none; }
+  .xp i, .cover, .btn { transition: none; }
 }
-.badge, .tag {
-  position: absolute; left: 6px;
-  font: 700 10px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  letter-spacing: .4px; text-transform: uppercase;
-  padding: 4px 7px; border-radius: 999px;
-}
-.badge { top: 6px; background: var(--new); color: var(--new-ink); }
-.tag { bottom: 6px; background: var(--accent); color: var(--accent-ink); }
-.t {
-  margin: 8px 0 0; font-weight: 650; font-size: 12.5px; line-height: 1.25;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.s {
-  margin: 2px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.25;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.msg { color: var(--muted); padding: 30px 0; }
-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Bookshelf</h1>
-    <p id="sub">What I'm reading on Kindle, and what's ready next.</p>
-  </header>
-  <nav id="nav" aria-label="Shelves"></nav>
-  <main id="shelves"><p class="msg">Loading the shelf…</p></main>
-  <footer>Covers come from Goodreads. Tapping a cover opens the book in the Amazon.ca Kindle store.</footer>
+  <main id="home">
+    <section class="win status" id="status" aria-labelledby="status-title">
+      <h1 class="win-title" id="status-title">Reading status</h1>
+      <p class="msg" id="loading">Loading the shelf…</p>
+    </section>
+    <div id="home-body"></div>
+  </main>
+  <main id="entry" hidden></main>
+  <footer id="foot" hidden></footer>
 </div>
 <script>
 (function () {
-  var SHELVES = [
-    { id: 'ready', title: 'Ready to read', hint: 'The next book in the series is out. Tap a cover to get it on Kindle.' },
-    { id: 'reading', title: 'Reading now', hint: 'Books in progress. Tap a cover for its Kindle page.' },
-    { id: 'tbr', title: 'Not started', hint: 'On the list.' },
-    { id: 'read', title: 'Library', hint: 'Finished.' }
-  ];
-  var NEW_DAYS = 30;
+  'use strict';
+  var SEARCH = 'https://www.amazon.ca/s?i=digital-text&k=';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var STATUS = { reading: 'Reading', ready: 'Next book is out', 'caught-up': 'Caught up', 'not-started': 'Not started' };
+  var data, stats, homeScroll = 0, cameFromHome = false, chartMode = 'books';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -134,99 +229,462 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
     if (text != null) n.textContent = text;
     return n;
   }
-  // Goodreads serves any size from the same file: ask for a sharper one.
-  function bigger(url) {
-    return url.replace(/\._S[XY]\d+(?:_S[XY]\d+)?_\./, '._SY475_.');
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
   }
-  // Each book carries its own Kindle link. Without one, search the Kindle store for it.
-  function linkFor(book) {
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  // The pixel face gives commas and periods a full cell: pull the next digit back in.
+  function pix(node, text) {
+    String(text).split(/([.,])/).forEach(function (part) {
+      if (part === '.' || part === ',') node.appendChild(el('span', 'pt', part));
+      else if (part) node.appendChild(document.createTextNode(part));
+    });
+    return node;
+  }
+  function day(iso) {
+    var p = iso.split('-');
+    return MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+  }
+  function label(series, book) {
+    return series.label ? series.label + ' ' + book.n : '';
+  }
+  function bookName(series, book) {
+    return [label(series, book), book.title].filter(Boolean).join(': ') || series.name;
+  }
+  function kindle(series, book) {
     if (/^https:\/\//.test(book.url || '')) return book.url;
-    var q = [book.series, book.label, book.title, book.author].filter(Boolean).join(' ');
-    return 'https://www.amazon.ca/s?i=digital-text&k=' + encodeURIComponent(q);
+    var words = [series.name, book.title || (series.label ? book.n : ''), series.author].filter(Boolean).join(' ');
+    return SEARCH + encodeURIComponent(words);
   }
-  function isNew(book, today) {
+  function released(book) { return book.state !== 'planned'; }
+  function isNew(book) {
     if (!book.released) return false;
-    var d = new Date(book.released + 'T00:00:00');
-    if (isNaN(d)) return false;
-    var days = (today - d) / 86400000;
-    return days >= 0 && days <= NEW_DAYS;
+    var days = (Date.now() - new Date(book.released + 'T00:00:00').getTime()) / 86400000;
+    return days >= 0 && days <= 30;
   }
-  function placeholder(book) {
-    return el('div', 'ph', book.series + (book.label ? ' ' + book.label : ''));
+  function focusBook(series) {
+    var b = series.books, i, pick = null;
+    for (i = 0; i < b.length; i++) if (b[i].state === 'reading') return b[i];
+    for (i = 0; i < b.length; i++) if (b[i].state === 'next') return b[i];
+    for (i = 0; i < b.length; i++) if (b[i].state === 'read') pick = b[i];
+    return pick || b[0];
   }
-  function coverNode(book) {
+  function waiting(series) {
+    return series.books.filter(function (b) { return b.state === 'next' || b.state === 'out'; }).length;
+  }
+
+  // Covers: Goodreads serves any size from one file, so ask for the size the slot needs.
+  function cover(series, book, height) {
     var box = el('div', 'cover');
-    if (!/^https:\/\//.test(book.cover || '') || /nophoto/.test(book.cover)) {
-      box.appendChild(placeholder(book));
-      return box;
+    var name = bookName(series, book);
+    function placeholder() {
+      var short = series.label ? String(book.n) : series.name.charAt(0);
+      return el('div', 'ph', height < 300 ? short : label(series, book) || series.name);
     }
-    var img = new Image();
-    var tried = false;
+    if (!/^https:\/\//.test(book.cover || '')) return add(box, placeholder());
+    var img = new Image(), fellBack = false;
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
     img.onerror = function () {
-      if (!tried && img.src !== book.cover) { tried = true; img.src = book.cover; return; }
+      if (!fellBack) { fellBack = true; img.src = book.cover; return; }
       img.remove();
-      box.insertBefore(placeholder(book), box.firstChild);
+      box.insertBefore(placeholder(), box.firstChild);
     };
-    img.src = bigger(book.cover);
-    box.appendChild(img);
-    return box;
+    img.src = book.cover.replace(/\._S[XY]\d+(?:_S[XY]\d+)?_\./, '._SY' + height + '_.');
+    box.title = name;
+    return add(box, img);
   }
-  function tile(book, today) {
-    var a = el('a', 'book');
-    a.href = linkFor(book);
-    a.rel = 'noopener';
-    var name = book.series + (book.label ? ', ' + book.label : '') + (book.title ? ': ' + book.title : '');
-    a.setAttribute('aria-label', name + ' by ' + (book.author || 'unknown author') + '. Opens the Kindle store.');
-    var box = coverNode(book);
-    if (book.shelf === 'ready' && isNew(book, today)) box.appendChild(el('span', 'badge', 'New'));
-    if (book.shelf === 'ready' && book.waiting > 1) box.appendChild(el('span', 'tag', book.waiting + ' waiting'));
-    a.appendChild(box);
-    a.appendChild(el('p', 't', book.series));
-    var second = [book.label, book.title].filter(Boolean).join(' · ');
-    if (second) a.appendChild(el('p', 's', second));
+  function segs(series) {
+    var bar = el('div', 'segs');
+    series.books.forEach(function (b) { bar.appendChild(el('i', b.state)); });
+    bar.setAttribute('role', 'img');
+    var read = series.books.filter(function (b) { return b.state === 'read'; }).length;
+    bar.setAttribute('aria-label', read + ' of ' + series.books.filter(released).length + ' books read');
+    return bar;
+  }
+
+  // ---------- numbers ----------
+  function bucket(pages) { return pages < 200 ? 's' : pages < 400 ? 'm' : pages < 600 ? 'l' : 'xl'; }
+  function compute() {
+    var u = data.unlisted || {}, s = {
+      books: u.books || 0, pages: u.pages || 0, months: {}, scores: {}, lengths: {}, formats: {}, authors: {},
+      waiting: 0, waitingPages: 0, longest: null, longestRun: null
+    };
+    Object.keys(u.months || {}).forEach(function (m) { s.months[m] = { books: u.months[m][0], pages: u.months[m][1] }; });
+    Object.keys(u.scores || {}).forEach(function (k) { s.scores[k] = u.scores[k]; });
+    Object.keys(u.lengths || {}).forEach(function (k) { s.lengths[k] = u.lengths[k]; });
+    if (u.books) s.formats.Novel = u.books;
+    var listedPages = 0, listedWithPages = 0;
+    data.series.forEach(function (series) {
+      var read = series.books.filter(function (b) { return b.state === 'read'; });
+      var pages = 0, counted = 0;
+      read.forEach(function (b) {
+        s.books++;
+        s.formats[series.format] = (s.formats[series.format] || 0) + 1;
+        if (b.pages) {
+          s.pages += b.pages; pages += b.pages; counted++;
+          s.lengths[bucket(b.pages)] = (s.lengths[bucket(b.pages)] || 0) + 1;
+          if (!s.longest || b.pages > s.longest.pages) s.longest = { pages: b.pages, name: series.name + (label(series, b) ? ', ' + label(series, b) : '') };
+        }
+        if (b.score) s.scores[b.score] = (s.scores[b.score] || 0) + 1;
+        if (b.read) {
+          var m = s.months[b.read] || (s.months[b.read] = { books: 0, pages: 0 });
+          m.books++; m.pages += b.pages || 0;
+        }
+      });
+      if (read.length) {
+        var a = s.authors[series.author] || (s.authors[series.author] = { books: 0, pages: 0 });
+        a.books += read.length; a.pages += pages;
+        if (!s.longestRun || read.length > s.longestRun.books) s.longestRun = { books: read.length, name: series.name };
+      }
+      listedPages += pages; listedWithPages += counted;
+      series._avg = counted ? pages / counted : 0;
+      series._waiting = waiting(series);
+      s.waiting += series._waiting;
+    });
+    var overall = listedWithPages ? listedPages / listedWithPages : 0;
+    data.series.forEach(function (series) { s.waitingPages += series._waiting * (series._avg || overall); });
+    var rated = 0, sum = 0;
+    Object.keys(s.scores).forEach(function (k) { rated += s.scores[k]; sum += s.scores[k] * +k; });
+    s.mean = rated ? sum / rated : 0;
+    s.fiveRate = rated ? (s.scores[5] || 0) / rated : 0;
+    s.hours = s.pages / (data.pace || 50);
+    s.level = Math.floor(Math.sqrt(s.pages / 100));
+    s.levelFloor = s.level * s.level * 100;
+    s.levelNext = (s.level + 1) * (s.level + 1) * 100;
+    s.best = null;
+    Object.keys(s.months).forEach(function (m) { if (!s.best || s.months[m].books > s.best.books) s.best = { month: m, books: s.months[m].books }; });
+    return s;
+  }
+  function duration(hours) {
+    if (hours < 48) return { n: fmt(hours), unit: 'hours' };
+    return { n: hours < 240 ? (hours / 24).toFixed(1) : fmt(hours / 24), unit: 'days' };
+  }
+  function monthName(ym, long) {
+    var p = ym.split('-');
+    return MONTHS[+p[1] - 1] + (long ? ' ' + p[0] : '');
+  }
+
+  // ---------- home ----------
+  function attr(name, value, unit) {
+    var d = el('div'), dd = pix(el('dd'), value);
+    if (unit) dd.appendChild(el('small', null, unit));
+    return add(d, el('dt', null, name), dd);
+  }
+  function renderStatus() {
+    var box = document.getElementById('status'), s = stats;
+    document.getElementById('loading').remove();
+    var lv = el('p', 'lv'), n = el('span', 'num', reduce ? String(s.level) : '1');
+    var note = el('span', 'lv-note');
+    add(note, document.createTextNode(fmt(s.levelNext - s.pages) + ' pages'), el('br'), document.createTextNode('to level ' + (s.level + 1)));
+    add(lv, el('span', 'lv-word', 'Lv'), n, note);
+    var xp = el('div', 'xp'), fill = el('i');
+    xp.setAttribute('role', 'img');
+    xp.setAttribute('aria-label', 'Experience: ' + fmt(s.pages) + ' of ' + fmt(s.levelNext) + ' pages');
+    xp.appendChild(fill);
+    var line = el('p', 'xp-line'), left = el('span');
+    add(left, document.createTextNode('XP '), el('b', null, fmt(s.pages)), document.createTextNode(' / ' + fmt(s.levelNext)));
+    add(line, left, el('span', null, 'one page read, one XP'));
+    var time = duration(s.hours), back = duration(s.waitingPages / (data.pace || 50));
+    var dl = el('dl', 'attrs');
+    add(dl,
+      attr('Books read', fmt(s.books)),
+      attr('Pages read', fmt(s.pages)),
+      attr('Time read', time.n, time.unit),
+      attr('Mean score', s.mean.toFixed(2), 'of 5'),
+      attr('Series', String(data.series.length)),
+      attr('Books waiting', fmt(s.waiting), '≈ ' + back.n + ' ' + back.unit));
+    add(box, lv, xp, line, dl);
+    var pct = Math.max(2, Math.min(100, (s.pages - s.levelFloor) / (s.levelNext - s.levelFloor) * 100));
+    if (reduce) { fill.style.width = pct + '%'; return; }
+    box.classList.add('opening');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct + '%'; }); });
+    var start = null;
+    requestAnimationFrame(function tick(t) {
+      if (start === null) start = t;
+      var k = Math.min(1, (t - start - 350) / 900);
+      if (k > 0) n.textContent = String(Math.max(1, Math.round(s.level * (1 - Math.pow(1 - k, 3)))));
+      if (k < 1) requestAnimationFrame(tick);
+    });
+  }
+  function tile(series, book, extra) {
+    var a = el('a', 'tile');
+    a.href = '#/s/' + series.id;
+    a.setAttribute('aria-label', series.name + (label(series, book) ? ', ' + label(series, book) : '') + '. Open the series.');
+    var box = cover(series, book, 475);
+    if (extra && isNew(book)) box.appendChild(el('span', 'badge', 'New'));
+    if (extra && series._waiting > 1) box.appendChild(el('span', 'tag', series._waiting + ' waiting'));
+    add(a, box, el('p', 'tile-name', series.name));
+    var sub = [label(series, book), book.title].filter(Boolean).join(': ');
+    if (sub) a.appendChild(el('p', 'tile-sub', sub));
     return a;
   }
-  function render(data) {
-    var today = new Date();
-    var main = document.getElementById('shelves');
-    var nav = document.getElementById('nav');
-    main.textContent = '';
-    nav.textContent = '';
-    var books = Array.isArray(data.books) ? data.books : [];
-    SHELVES.forEach(function (shelf) {
-      var list = books.filter(function (b) { return b.shelf === shelf.id; });
-      if (!list.length) return;
-      var chip = el('a', null, shelf.title);
-      chip.href = '#' + shelf.id;
-      chip.appendChild(el('span', null, String(list.length)));
-      nav.appendChild(chip);
-      var sec = el('section');
-      sec.id = shelf.id;
-      sec.appendChild(el('h2', null, shelf.title));
-      sec.appendChild(el('p', 'hint', shelf.hint));
-      var grid = el('div', 'grid');
-      list.forEach(function (b) { grid.appendChild(tile(b, today)); });
-      sec.appendChild(grid);
-      main.appendChild(sec);
-    });
-    if (!main.children.length) main.appendChild(el('p', 'msg', 'Nothing on the shelf yet.'));
-    if (data.updated) {
-      var d = new Date(data.updated + 'T00:00:00');
-      var when = isNaN(d) ? data.updated : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-      document.getElementById('sub').textContent = books.length + ' books · updated ' + when;
-    }
+  function shelf(id, title, hint, list, extra) {
+    if (!list.length) return null;
+    var sec = el('section', 'shelf'), head = el('div', 'shelf-head'), grid = el('div', 'grid');
+    sec.id = id;
+    add(head, el('h2', null, title), el('span', null, String(list.length)));
+    list.forEach(function (series) { grid.appendChild(tile(series, focusBook(series), extra)); });
+    return add(sec, head, el('p', 'hint', hint), grid);
   }
-  fetch('books.json', { cache: 'no-cache' })
+  function byActivity(a, b) { return a.activity < b.activity ? 1 : a.activity > b.activity ? -1 : 0; }
+  function library() {
+    var sec = el('section', 'shelf'), head = el('div', 'shelf-head'), ul = el('ul', 'rows');
+    sec.id = 'library';
+    add(head, el('h2', null, 'Library'), el('span', null, String(data.series.length)));
+    data.series.slice().sort(byActivity).forEach(function (series) {
+      var li = el('li', 'row'), a = el('a'), text = el('div'), meta = el('p', 'row-meta');
+      var read = series.books.filter(function (b) { return b.state === 'read'; }).length;
+      var out = series.books.filter(released).length;
+      a.href = '#/s/' + series.id;
+      add(meta, el('span', null, series.author + ', ' + STATUS[series.status].toLowerCase()), el('span', 'num', read + '/' + out));
+      add(text, el('p', 'row-name', series.name), meta, segs(series));
+      add(a, cover(series, focusBook(series), 180), text);
+      ul.appendChild(add(li, a));
+    });
+    return add(sec, head, el('p', 'hint', 'Every series, most recent first. One segment per book.'), ul);
+  }
+  function lines(rows) {
+    var ul = el('ul', 'lines'), max = 0;
+    rows.forEach(function (r) { max = Math.max(max, r[1]); });
+    rows.forEach(function (r) {
+      var li = el('li'), track = el('span', 'track'), fill = el('i');
+      fill.style.width = (max ? Math.max(2, r[1] / max * 100) : 0) + '%';
+      track.appendChild(fill);
+      ul.appendChild(add(li, el('span', null, r[0]), track, el('span', 'num', r[2] || fmt(r[1]))));
+    });
+    return ul;
+  }
+  function win(title) {
+    var w = el('section', 'win');
+    w.appendChild(el('h3', 'win-title', title));
+    return w;
+  }
+  function chart() {
+    var w = win('Finished each month'), sw = el('div', 'switch'), bars = el('div', 'bars'), labels = el('div', 'bar-labels');
+    var end = new Date(data.updated + 'T00:00:00'), keys = [], i, earlier = 0;
+    for (i = 11; i >= 0; i--) {
+      var d = new Date(end.getFullYear(), end.getMonth() - i, 1);
+      keys.push(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2));
+    }
+    Object.keys(stats.months).forEach(function (m) { if (m < keys[0]) earlier += stats.months[m].books; });
+    function draw() {
+      var max = 0;
+      bars.textContent = '';
+      keys.forEach(function (k) { max = Math.max(max, (stats.months[k] || {})[chartMode] || 0); });
+      keys.forEach(function (k) {
+        var v = (stats.months[k] || {})[chartMode] || 0, col = el('div'), bar = el('i', v ? null : 'zero');
+        bar.style.height = (v ? Math.max(3, v / max * 100) : 0) + '%';
+        if (v) col.appendChild(el('b', null, chartMode === 'pages' && v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v)));
+        col.title = monthName(k, true) + ': ' + fmt(v) + ' ' + chartMode;
+        bars.appendChild(add(col, bar));
+      });
+      bars.setAttribute('aria-label', keys.map(function (k) { return monthName(k, true) + ' ' + fmt((stats.months[k] || {})[chartMode] || 0); }).join(', '));
+    }
+    ['books', 'pages'].forEach(function (mode) {
+      var b = el('button', null, mode === 'books' ? 'Books' : 'Pages');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(mode === chartMode));
+      b.addEventListener('click', function () {
+        chartMode = mode;
+        Array.prototype.forEach.call(sw.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        draw();
+      });
+      sw.appendChild(b);
+    });
+    keys.forEach(function (k) {
+      var s = el('span', null, monthName(k));
+      if (k.slice(5) === '01' || k === keys[0]) add(s, el('br'), document.createTextNode(k.slice(0, 4)));
+      labels.appendChild(s);
+    });
+    bars.setAttribute('role', 'img');
+    draw();
+    add(w, sw, bars, labels);
+    if (earlier) w.appendChild(el('p', 'note', 'Before ' + monthName(keys[0], true) + ': ' + earlier + ' more books.'));
+    return w;
+  }
+  function feat(name, value, rest) {
+    var d = el('div'), dd = el('dd');
+    add(dd, pix(el('span', 'num'), value), document.createTextNode(rest ? ' ' + rest : ''));
+    return add(d, el('dt', null, name), dd);
+  }
+  function records() {
+    var sec = el('section', 'shelf'), head = el('div', 'shelf-head'), grid = el('div', 'stat-grid'), s = stats;
+    sec.id = 'stats';
+    add(head, el('h2', null, 'Stats'));
+    var scores = win('Scores');
+    scores.appendChild(lines([5, 4, 3, 2, 1].filter(function (k) { return s.scores[k]; }).map(function (k) {
+      return [new Array(k + 1).join('★'), s.scores[k]];
+    })));
+    var lengths = win('Book length');
+    lengths.appendChild(lines([['Under 200 pages', s.lengths.s || 0], ['200 to 399', s.lengths.m || 0], ['400 to 599', s.lengths.l || 0], ['600 and up', s.lengths.xl || 0]]));
+    var formats = win('Format');
+    formats.appendChild(lines(Object.keys(s.formats).sort(function (a, b) { return s.formats[b] - s.formats[a]; }).map(function (k) { return [k, s.formats[k]]; })));
+    var authors = win('Most read authors');
+    authors.appendChild(lines(Object.keys(s.authors).sort(function (a, b) { return s.authors[b].books - s.authors[a].books || s.authors[b].pages - s.authors[a].pages; }).slice(0, 6).map(function (k) {
+      return [k, s.authors[k].books];
+    })));
+    var feats = win('Records'), dl = el('dl', 'feats');
+    if (s.longest) dl.appendChild(feat('Longest book', fmt(s.longest.pages) + ' pages', s.longest.name));
+    if (s.longestRun) dl.appendChild(feat('Longest run in one series', s.longestRun.books + ' books', s.longestRun.name));
+    if (s.best) dl.appendChild(feat('Biggest month', s.best.books + ' books', monthName(s.best.month, true)));
+    dl.appendChild(feat('Five-star rate', Math.round(s.fiveRate * 100) + '%', 'of rated books'));
+    feats.appendChild(dl);
+    add(grid, scores, lengths, formats, authors);
+    return add(sec, head, el('p', 'hint', 'Counted from every book finished so far.'), chart(), grid, feats);
+  }
+  function renderHome() {
+    var body = document.getElementById('home-body'), menu = el('nav', 'win menu');
+    var by = function (status) { return data.series.filter(function (s) { return s.status === status; }); };
+    var reading = by('reading').sort(byActivity), ready = by('ready'), fresh = by('not-started');
+    ready.sort(function (a, b) {
+      var an = isNew(focusBook(a)) ? 0 : 1, bn = isNew(focusBook(b)) ? 0 : 1;
+      return an - bn || a._waiting - b._waiting || byActivity(a, b);
+    });
+    menu.setAttribute('aria-label', 'Sections');
+    [['#reading', 'Reading now', reading.length], ['#ready', 'Ready to read', ready.length], ['#library', 'Library', data.series.length], ['#stats', 'Stats', '']].forEach(function (m) {
+      var a = el('a', null, m[1]);
+      a.href = m[0];
+      if (m[2] !== '') a.appendChild(el('span', null, String(m[2])));
+      a.addEventListener('click', function (e) {
+        var target = document.querySelector(m[0]);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+      menu.appendChild(a);
+    });
+    add(body, menu,
+      shelf('reading', 'Reading now', 'Books in progress. Tap a cover for the whole series.', reading, false),
+      shelf('ready', 'Ready to read', 'The next book is out. Fewest books waiting first.', ready, true),
+      shelf('tbr', 'Not started', 'On the list.', fresh, false),
+      library(), records());
+    var foot = document.getElementById('foot');
+    foot.textContent = 'Covers come from Goodreads. Kindle buttons open the Amazon.ca Kindle store. Time read is an estimate at ' + (data.pace || 50) + ' pages an hour. Updated ' + day(data.updated) + '.';
+    foot.hidden = false;
+  }
+
+  // ---------- one series ----------
+  function renderEntry(series) {
+    var main = document.getElementById('entry'), book = focusBook(series);
+    var read = series.books.filter(function (b) { return b.state === 'read'; }).length;
+    var out = series.books.filter(released).length, left = waiting(series);
+    main.textContent = '';
+    var back = el('a', 'back', '◀ Back to the shelf');
+    back.href = '#/';
+    back.addEventListener('click', function (e) {
+      if (cameFromHome) { e.preventDefault(); history.back(); }
+    });
+    var w = el('section', 'win'), top = el('div', 'entry-top'), text = el('div');
+    var h1 = el('h1', null, series.name);
+    h1.tabIndex = -1;
+    var state = book.state === 'reading' ? 'Reading now' : book.state === 'next' ? (read ? 'Next up' : 'First book, not started') : 'Latest book read';
+    var facts = [state];
+    if (book.pages) facts.push(fmt(book.pages) + ' pages');
+    if (book.released) facts.push('out since ' + day(book.released));
+    add(text, h1, el('p', 'entry-by', series.author + ', ' + series.format.toLowerCase()),
+      bookName(series, book) === series.name ? null : el('p', 'entry-book', bookName(series, book)),
+      el('p', 'entry-state', facts.join(', ')));
+    add(top, cover(series, book, 475), text);
+    var actions = el('div', 'actions'), go = el('a', 'btn go', 'Open on Kindle');
+    go.href = kindle(series, book);
+    go.rel = 'noopener';
+    go.setAttribute('aria-label', 'Open ' + bookName(series, book) + ' in the Kindle store');
+    actions.appendChild(go);
+    if (series.books.length > 1) {
+      var all = el('a', 'btn', 'See the series on Kindle');
+      all.href = series.kindle;
+      all.rel = 'noopener';
+      actions.appendChild(all);
+    }
+    if (series.goodreads) {
+      var gr = el('a', 'btn', 'Goodreads');
+      gr.href = series.goodreads;
+      gr.rel = 'noopener';
+      actions.appendChild(gr);
+    }
+    var prog = el('div', 'progress'), legend = el('ul', 'legend');
+    var sentence = series.status === 'not-started' ? 'Not started. ' + out + (out === 1 ? ' book is out.' : ' books are out.')
+      : read + ' of ' + out + ' read' + (left ? ', ' + left + ' waiting.' : '.');
+    [['read', 'Read'], ['next', 'Reading or next'], ['out', 'Out'], ['planned', 'Announced']].forEach(function (k) {
+      if (!series.books.some(function (b) { return b.state === k[0] || (k[0] === 'next' && b.state === 'reading'); })) return;
+      var li = el('li', k[0]);
+      add(li, el('i'), document.createTextNode(k[1]));
+      legend.appendChild(li);
+    });
+    add(prog, el('p', null, sentence), segs(series), legend);
+    add(w, top, el('p', 'premise', series.premise), actions, prog);
+
+    var list = el('section', 'shelf'), head = el('div', 'shelf-head'), ul = el('ul', 'books');
+    add(head, el('h2', null, series.books.length > 1 ? 'Every book' : 'The book'), el('span', null, String(series.books.length)));
+    series.books.forEach(function (b) {
+      var planned = b.state === 'planned', li = el('li');
+      var m = el(planned ? 'div' : 'a', 'mini ' + (b.state === 'reading' || b.state === 'next' ? 'now' : b.state));
+      var box = cover(series, b, 240), mark = null;
+      if (!planned) {
+        m.href = kindle(series, b);
+        m.rel = 'noopener';
+        m.setAttribute('aria-label', bookName(series, b) + ', ' + (b.state === 'out' ? 'not read yet' : b.state) + '. Opens the Kindle store.');
+      }
+      if (b.state === 'read') mark = el('span', 'mark', '✓ Read');
+      if (b.state === 'reading') mark = el('span', 'mark now', 'Reading');
+      if (b.state === 'next') mark = el('span', 'mark now', 'Next');
+      if (b.state === 'out' && isNew(b)) mark = el('span', 'mark now', 'New');
+      if (mark) box.appendChild(mark);
+      add(m, box, el('p', 'mini-n', series.label ? String(b.n) : ''));
+      var sub = planned ? (b.due ? 'Due ' + day(b.due) : 'Announced') : (b.title || '');
+      if (planned && b.title) sub = b.title + ', ' + sub.charAt(0).toLowerCase() + sub.slice(1);
+      if (sub) m.appendChild(el('p', 'mini-t', sub));
+      ul.appendChild(add(li, m));
+    });
+    add(list, head, el('p', 'hint', series.books.length > 1 ? 'Tap a book to open it in the Kindle store.' : 'Tap the cover to open it in the Kindle store.'), ul);
+    add(main, back, w, list);
+    document.title = series.name + ' | Bookshelf';
+    return h1;
+  }
+
+  // ---------- moving between the shelf and a series ----------
+  function route() {
+    var home = document.getElementById('home'), entry = document.getElementById('entry');
+    var m = /^#\/s\/([a-z0-9-]+)/.exec(location.hash || '');
+    var series = m && data.series.filter(function (s) { return s.id === m[1]; })[0];
+    if (series) {
+      if (!home.hidden) { homeScroll = window.scrollY; }
+      var h1 = renderEntry(series);
+      home.hidden = true;
+      entry.hidden = false;
+      window.scrollTo(0, 0);
+      h1.focus({ preventScroll: true });
+      return;
+    }
+    var was = home.hidden;
+    entry.hidden = true;
+    home.hidden = false;
+    document.title = 'Bookshelf';
+    if (was) window.scrollTo(0, homeScroll);
+    cameFromHome = false;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#/s/"]');
+    if (a && !document.getElementById('home').hidden) cameFromHome = true;
+  });
+  window.addEventListener('hashchange', route);
+
+  fetch('data.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
+    .then(function (d) {
+      data = d;
+      stats = compute();
+      renderStatus();
+      renderHome();
+      route();
+    })
     .catch(function () {
-      var main = document.getElementById('shelves');
-      main.textContent = '';
-      main.appendChild(el('p', 'msg', "The shelf couldn't load. Refresh to try again."));
+      var p = document.getElementById('loading');
+      if (p) p.textContent = "The shelf couldn't load. Refresh the page to try again.";
     });
 })();
 </script>
